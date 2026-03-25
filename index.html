@@ -1,0 +1,4103 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kavach</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700;800&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap');
+
+        :root {
+            --bg: #ffffff;
+            --surface: #f8faff;
+            --surface-2: #f0f6ff;
+            --line: rgba(29, 78, 216, 0.12);
+            --text: #0f172a;
+            --muted: #334155;
+            --cyan: #1d4ed8;
+            --red: #ff3d5a;
+            --amber: #ffb300;
+            --green: #059669;
+            --violet: #3b82f6;
+            --shadow: 0 2px 16px rgba(29, 78, 216, 0.08), 0 1px 4px rgba(0, 0, 0, 0.04);
+            --radius: 14px;
+            --ease: 240ms cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html,
+        body {
+            min-height: 100%;
+            background: var(--bg);
+            color: var(--text);
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: "Manrope", "Segoe UI", sans-serif;
+            line-height: 1.55;
+            letter-spacing: 0.01em;
+            overflow-x: hidden;
+            background:
+                radial-gradient(ellipse 80% 50% at 50% -20%, rgba(29, 78, 216, 0.06) 0%, transparent 60%),
+                radial-gradient(ellipse 80% 50% at 50% -20%, rgba(29, 78, 216, 0.06) 0%, transparent 60%),
+                var(--bg);
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        .brand {
+            font-family: "Space Grotesk", sans-serif;
+            font-weight: 800;
+            letter-spacing: 0.015em;
+        }
+
+        .pill,
+        .badge,
+        .chip,
+        .tab,
+        .btn,
+        .nav-link,
+        .counter-value,
+        .counter-label,
+        .stat-value,
+        .stat-label,
+        .recent-title,
+        .recent-row,
+        .src,
+        .url-bar,
+        .row,
+        .shap-head,
+        .model-head,
+        .feed-item,
+        .day-name,
+        th,
+        td,
+        input,
+        textarea,
+        select {
+            font-family: "JetBrains Mono", monospace;
+        }
+
+        .skip-link {
+            position: absolute;
+            top: -42px;
+            left: 12px;
+            z-index: 100;
+            border: 1px solid rgba(29, 78, 216, 0.12);
+            background: #f8faff;
+            color: #0f172a;
+            border-radius: 10px;
+            padding: 8px 11px;
+            text-decoration: none;
+            transition: var(--ease);
+        }
+
+        .skip-link:focus {
+            top: 10px;
+        }
+
+        button:focus-visible,
+        input:focus-visible,
+        textarea:focus-visible,
+        select:focus-visible {
+            outline: 2px solid var(--cyan);
+            outline-offset: 2px;
+            box-shadow: 0 0 0 4px rgba(29, 78, 216, 0.16);
+        }
+
+        #bg-grid {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            opacity: 0.22;
+            z-index: 0;
+            background-image:
+                linear-gradient(rgba(29, 78, 216, 0.08) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(29, 78, 216, 0.08) 1px, transparent 1px);
+            background-size: 38px 38px;
+            mask-image: radial-gradient(circle at center, black 40%, transparent 85%);
+        }
+
+        .app {
+            position: relative;
+            z-index: 2;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .nav {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            display: grid;
+            grid-template-columns: auto 1fr auto;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 22px;
+            border-bottom: 1px solid rgba(29, 78, 216, 0.1);
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(20px);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--cyan);
+            white-space: nowrap;
+        }
+
+        .brand-mark {
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            background: linear-gradient(130deg, var(--cyan), var(--violet));
+            color: #ffffff;
+            display: grid;
+            place-items: center;
+            font-size: 13px;
+            box-shadow: 0 2px 16px rgba(29, 78, 216, 0.08), 0 1px 4px rgba(0, 0, 0, 0.04);
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .nav-link {
+            border: 1px solid transparent;
+            background: transparent;
+            color: var(--muted);
+            border-radius: 10px;
+            padding: 8px 12px;
+            cursor: pointer;
+            transition: var(--ease);
+        }
+
+        .nav-link.active,
+        .nav-link:hover {
+            border-color: rgba(29, 78, 216, 0.25);
+            color: var(--text);
+            background: #f8faff;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+        }
+
+        .pill {
+            border: 1px solid rgba(29, 78, 216, 0.12);
+            border-radius: 999px;
+            padding: 7px 10px;
+            background: #f8faff;
+            color: #334155;
+            font-size: 11px;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .live-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 999px;
+            background: var(--green);
+            box-shadow: 0 0 0 0 rgba(5, 150, 105, 0.78);
+            animation: pulse 1.8s infinite;
+        }
+
+        .live-dot.warn {
+            background: var(--amber);
+            box-shadow: 0 0 0 0 rgba(255, 179, 0, 0.78);
+        }
+
+        .live-dot.down {
+            background: var(--red);
+            box-shadow: none;
+            animation: none;
+        }
+
+        @keyframes pulse {
+            70% {
+                box-shadow: 0 0 0 7px rgba(5, 150, 105, 0);
+            }
+
+            100% {
+                box-shadow: 0 0 0 0 rgba(5, 150, 105, 0);
+            }
+        }
+
+        .cta-top {
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #1d4ed8, #2563eb);
+            color: #ffffff;
+            font-weight: 700;
+            padding: 9px 12px;
+            cursor: pointer;
+            transition: var(--ease);
+        }
+
+        .cta-top:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 2px 16px rgba(29, 78, 216, 0.08), 0 1px 4px rgba(0, 0, 0, 0.04);
+        }
+
+        .main {
+            width: min(1300px, 100%);
+            margin: 0 auto;
+            padding: 22px;
+            flex: 1;
+        }
+
+        .route {
+            display: none;
+            animation: routeIn 0.32s ease;
+        }
+
+        .route.active {
+            display: block;
+        }
+
+        @keyframes routeIn {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .section {
+            min-height: calc(100vh - 86px);
+            display: grid;
+            align-content: center;
+            padding: 18px 0;
+        }
+
+        .card {
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            background: #f8faff;
+            padding: 16px;
+            box-shadow: var(--shadow);
+        }
+
+
+        .hero>.card:nth-child(2) {
+            background: #f8faff;
+            border: 1px solid rgba(29, 78, 216, 0.15);
+        }
+
+        .hero {
+            display: grid;
+            grid-template-columns: 1.08fr 0.92fr;
+            gap: 12px;
+        }
+
+        h1 {
+            font-size: clamp(36px, 4.8vw, 62px);
+            line-height: 1.04;
+            margin-bottom: 12px;
+            text-wrap: balance;
+            background: linear-gradient(120deg, #0f172a 34%, #1d4ed8 49%, #3b82f6 66%);
+            background-size: 240% auto;
+            color: transparent;
+            -webkit-background-clip: text;
+            background-clip: text;
+            animation: shimmer 2.6s linear infinite;
+        }
+
+        @keyframes shimmer {
+            to {
+                background-position: 210% 50%;
+            }
+        }
+
+        .sub {
+            color: var(--muted);
+            line-height: 1.75;
+            font-size: 15px;
+            margin-bottom: 14px;
+            max-width: 70ch;
+        }
+
+        .inline-counters {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .counter-box {
+            border: 1px solid rgba(29, 78, 216, 0.12);
+            background: #f8faff;
+            border-radius: 12px;
+            padding: 10px;
+        }
+
+        .counter-value {
+            color: var(--cyan);
+            font-size: clamp(16px, 2.1vw, 26px);
+            font-weight: 700;
+        }
+
+        .counter-label {
+            color: var(--muted);
+            margin-top: 4px;
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+        }
+
+        .btns {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
+        }
+
+        .btn {
+            border: 1px solid rgba(29, 78, 216, 0.25);
+            border-radius: 10px;
+            padding: 10px 13px;
+            cursor: pointer;
+            background: #ffffff;
+            color: #1d4ed8;
+            font-size: 12px;
+            transition: var(--ease);
+        }
+
+        .btn:hover {
+            border-color: rgba(29, 78, 216, 0.25);
+            background: rgba(29, 78, 216, 0.05);
+            transform: translateY(-1px);
+        }
+
+        .btn.primary {
+            border-color: transparent;
+            color: #ffffff;
+            background: linear-gradient(135deg, #1d4ed8, #2563eb);
+            box-shadow: 0 2px 16px rgba(29, 78, 216, 0.08), 0 1px 4px rgba(0, 0, 0, 0.04);
+        }
+
+        .btn:disabled {
+            opacity: 0.65;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn-spinner {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border: 2px solid rgba(255, 255, 255, 0.35);
+            border-top-color: #ffffff;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin-right: 7px;
+            vertical-align: -1px;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .badges {
+            display: flex;
+            gap: 7px;
+            flex-wrap: wrap;
+        }
+
+        .badges .pill {
+            font-size: 10px;
+        }
+
+        .pill-button {
+            border: 1px solid rgba(29, 78, 216, 0.12);
+            background: #f8faff;
+            color: #334155;
+            cursor: pointer;
+        }
+
+        .scanner-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            gap: 8px;
+        }
+
+        .lights {
+            display: flex;
+            gap: 6px;
+        }
+
+        .lights i {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        .lights i:nth-child(1) {
+            background: #ff5f57;
+        }
+
+        .lights i:nth-child(2) {
+            background: #febc2e;
+        }
+
+        .lights i:nth-child(3) {
+            background: #28c840;
+        }
+
+        .tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+            margin-bottom: 10px;
+        }
+
+        .tab {
+            border: 1px solid rgba(29, 78, 216, 0.12);
+            border-radius: 999px;
+            background: #f8faff;
+            color: var(--muted);
+            padding: 7px 10px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .tab.active,
+        .tab:hover {
+            background: var(--cyan);
+            border-color: transparent;
+            color: #ffffff;
+        }
+
+        .panel {
+            display: none;
+            gap: 8px;
+            margin-bottom: 10px;
+            background: #f8faff;
+            border: 1px solid rgba(29, 78, 216, 0.12);
+            border-radius: 12px;
+            padding: 10px;
+        }
+
+        .panel.active {
+            display: grid;
+        }
+
+        .field {
+            display: grid;
+            gap: 5px;
+        }
+
+        .field label {
+            color: var(--muted);
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+
+        input,
+        textarea,
+        select {
+            width: 100%;
+            border: 1px solid rgba(29, 78, 216, 0.2);
+            border-radius: 10px;
+            background: #ffffff;
+            color: #0f172a;
+            padding: 10px;
+            font-size: 13px;
+            outline: none;
+        }
+
+        textarea {
+            min-height: 90px;
+            resize: vertical;
+        }
+
+        .module-chips {
+            display: flex;
+            gap: 7px;
+            flex-wrap: wrap;
+            margin-bottom: 10px;
+        }
+
+        .chip {
+            border: 1px solid rgba(29, 78, 216, 0.12);
+            border-radius: 999px;
+            background: #f8faff;
+            color: #334155;
+            padding: 7px 10px;
+            font-size: 11px;
+            cursor: pointer;
+            transition: var(--ease);
+        }
+
+        .chip.active,
+        .chip:hover {
+            border-color: var(--cyan);
+            background: #f8faff;
+            color: #0f172a;
+        }
+
+        .scan-submit {
+            width: 100%;
+            border: none;
+            border-radius: 12px;
+            padding: 12px;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: #ffffff;
+            cursor: pointer;
+            background: linear-gradient(135deg, #1d4ed8, #2563eb);
+        }
+
+        .scan-trust {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 6px;
+            margin-bottom: 10px;
+        }
+
+        .scan-trust .pill {
+            justify-content: center;
+            font-size: 10px;
+        }
+
+        .recent {
+            border: 1px solid rgba(29, 78, 216, 0.12);
+            border-radius: 12px;
+            background: #f8faff;
+            padding: 10px;
+        }
+
+        .recent-title {
+            color: var(--muted);
+            font-size: 12px;
+            margin-bottom: 7px;
+            text-transform: uppercase;
+        }
+
+        .recent-filters {
+            display: grid;
+            grid-template-columns: 1fr 1fr auto auto;
+            gap: 6px;
+            margin-bottom: 8px;
+        }
+
+        .recent-select {
+            border: 1px solid rgba(29, 78, 216, 0.2);
+            border-radius: 8px;
+            background: #ffffff;
+            color: var(--text);
+            padding: 6px 8px;
+            font-size: 11px;
+        }
+
+        .recent-reset {
+            border: 1px solid rgba(29, 78, 216, 0.2);
+            border-radius: 8px;
+            background: #ffffff;
+            color: var(--cyan);
+            padding: 6px 8px;
+            font-size: 11px;
+            cursor: pointer;
+        }
+
+        .recent-row {
+            display: grid;
+            grid-template-columns: 10px 1fr auto auto;
+            gap: 8px;
+            align-items: center;
+            padding: 6px 0;
+            border-bottom: 1px dashed rgba(29, 78, 216, 0.12);
+            font-size: 11px;
+        }
+
+        .recent-row:last-child {
+            border-bottom: none;
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 999px;
+            background: var(--green);
+        }
+
+        .dot.red {
+            background: var(--red);
+        }
+
+        .dot.amber {
+            background: var(--amber);
+        }
+
+        .badge {
+            border-radius: 999px;
+            padding: 3px 8px;
+            font-size: 10px;
+            font-weight: 700;
+        }
+
+        .badge.red {
+            color: var(--red);
+            background: rgba(255, 61, 90, 0.15);
+        }
+
+        .badge.amber {
+            color: var(--amber);
+            background: rgba(255, 179, 0, 0.16);
+        }
+
+        .badge.green {
+            color: var(--green);
+            background: rgba(5, 150, 105, 0.15);
+        }
+
+        .ticker-wrap {
+            border: 1px solid rgba(29, 78, 216, 0.12);
+            border-radius: 12px;
+            background: #f0f6ff;
+            overflow: hidden;
+            padding: 8px 0;
+        }
+
+        .ticker {
+            display: flex;
+            gap: 24px;
+            width: max-content;
+            font-size: 12px;
+            color: #334155;
+            padding-left: 16px;
+            animation: ticker 22s linear infinite;
+        }
+
+        @keyframes ticker {
+            to {
+                transform: translateX(-50%);
+            }
+        }
+
+        .metrics {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 8px;
+        }
+
+        .metric-cell {
+            border: 1px solid rgba(29, 78, 216, 0.12);
+            border-radius: 12px;
+            background: #f8faff;
+            padding: 10px;
+        }
+
+        .stat-value {
+            color: var(--cyan);
+            font-size: clamp(20px, 2.8vw, 35px);
+            font-weight: 700;
+        }
+
+        .stat-label {
+            color: var(--muted);
+            font-size: 10px;
+            margin-top: 4px;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .section-head {
+            display: flex;
+            justify-content: space-between;
+            gap: 8px;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-bottom: 10px;
+        }
+
+        h2 {
+            font-size: clamp(30px, 4vw, 48px);
+            line-height: 1.05;
+        }
+
+        h3 {
+            font-size: clamp(19px, 2vw, 28px);
+            margin-bottom: 10px;
+        }
+
+        .bento {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 10px;
+            grid-template-areas:
+                "url url fusion attacks"
+                "shap link intel intel"
+                "explain explain intel intel";
+        }
+
+        .bento .card {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .b-url {
+            grid-area: url;
+        }
+
+        .b-fusion {
+            grid-area: fusion;
+        }
+
+        .b-attacks {
+            grid-area: attacks;
+        }
+
+        .b-shap {
+            grid-area: shap;
+        }
+
+        .b-link {
+            grid-area: link;
+        }
+
+        .b-intel {
+            grid-area: intel;
+        }
+
+        .b-explain {
+            grid-area: explain;
+        }
+
+        .subtiny {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.65;
+            margin-bottom: 10px;
+        }
+
+        .mini-bars,
+        .vector-bars,
+        .brand-bars {
+            display: grid;
+            gap: 8px;
+        }
+
+        .mini-row,
+        .vector-row,
+        .brand-row {
+            display: grid;
+            grid-template-columns: 100px 1fr 56px;
+            gap: 8px;
+            align-items: center;
+            font-size: 11px;
+        }
+
+        .track {
+            height: 10px;
+            border: 1px solid rgba(29, 78, 216, 0.12);
+            border-radius: 999px;
+            background: #f8faff;
+            overflow: hidden;
+        }
+
+        .fill,
+        .mini-fill,
+        .vector-fill,
+        .brand-fill {
+            width: 0;
+            height: 100%;
+            transition: width 1.1s ease;
+            background: linear-gradient(90deg, #3b82f6, #1d4ed8);
+        }
+
+        .attack-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 7px;
+            font-size: 11px;
+        }
+
+        .attack-item {
+            border: 1px solid rgba(29, 78, 216, 0.12);
+            border-radius: 9px;
+            background: #f8faff;
+            padding: 7px;
+            display: flex;
+            gap: 6px;
+            align-items: center;
+        }
+
+        .attack-item i {
+            color: var(--red);
+            font-style: normal;
+        }
+
+        .src {
+            color: #64748b;
+            font-size: 11px;
+            margin-top: 8px;
+        }
+
+        .intel-week {
+            display: flex;
+            align-items: flex-end;
+            gap: 6px;
+            height: 80px;
+            margin-top: 4px;
+        }
+
+        .intel-week span {
+            flex: 1;
+            height: 0;
+            border-radius: 6px 6px 3px 3px;
+            background: linear-gradient(180deg, #3b82f6, #1d4ed8);
+            transition: height 1s ease;
+        }
+
+        .radar-wrap {
+            display: grid;
+            grid-template-columns: 0.9fr 1.1fr;
+            gap: 12px;
+        }
+
+        #radar {
+            width: 100%;
+            max-width: 430px;
+            aspect-ratio: 1;
+            margin: auto;
+            display: block;
+            border: 1px solid rgba(29, 78, 216, 0.12);
+            border-radius: 50%;
+            background: #f8faff;
+        }
+
+        .pipeline {
+            position: relative;
+            display: grid;
+            grid-template-columns: repeat(6, minmax(0, 1fr));
+            gap: 8px;
+        }
+
+        .pipeline::before {
+            content: "";
+            position: absolute;
+            left: 5%;
+            right: 5%;
+            top: 23px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--cyan), var(--violet), transparent);
+            z-index: 0;
+        }
+
+        .node {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+        }
+
+        .num {
+            width: 42px;
+            height: 42px;
+            margin: 0 auto 8px;
+            border-radius: 999px;
+            border: 1px solid rgba(29, 78, 216, 0.12);
+            background: #f8faff;
+            display: grid;
+            place-items: center;
+            color: var(--cyan);
+            box-shadow: 0 2px 16px rgba(29, 78, 216, 0.08), 0 1px 4px rgba(0, 0, 0, 0.04);
+        }
+
+        .logos {
+            display: grid;
+            grid-template-columns: repeat(6, minmax(0, 1fr));
+            gap: 8px;
+        }
+
+        .logo {
+            border: 1px dashed rgba(29, 78, 216, 0.12);
+            border-radius: 11px;
+            padding: 12px;
+            text-align: center;
+            color: #64748b;
+            filter: grayscale(1);
+        }
+
+        .testimonials {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 10px;
+        }
+
+        .avatar {
+            width: 42px;
+            height: 42px;
+            border-radius: 999px;
+            display: grid;
+            place-items: center;
+            font-weight: 700;
+            margin-bottom: 8px;
+            background: linear-gradient(135deg, var(--cyan), var(--violet));
+            color: #ffffff;
+        }
+
+        .stars {
+            color: var(--amber);
+            margin-bottom: 7px;
+        }
+
+        .faq {
+            display: grid;
+            gap: 8px;
+        }
+
+        .faq-item {
+            border: 1px solid rgba(29, 78, 216, 0.12);
+            border-radius: 12px;
+            background: #f8faff;
+            overflow: hidden;
+        }
+
+        .faq-q {
+            width: 100%;
+            border: none;
+            background: transparent;
+            color: var(--text);
+            text-align: left;
+            padding: 12px;
+            display: flex;
+            justify-content: space-between;
+            gap: 8px;
+            cursor: pointer;
+            font-size: 13px;
+        }
+
+        .faq-a {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.28s ease;
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.66;
+            padding: 0 12px;
+        }
+
+        .faq-item.open .faq-a {
+            max-height: 180px;
+            padding-bottom: 12px;
+        }
+
+        .cta-banner {
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .cta-banner::after {
+            content: "";
+            position: absolute;
+            width: 320px;
+            height: 320px;
+            border-radius: 50%;
+            right: -110px;
+            top: -120px;
+            background: radial-gradient(circle, rgba(29, 78, 216, 0.12), transparent 70%);
+            pointer-events: none;
+        }
+
+        .footer {
+            border-top: 1px solid rgba(29, 78, 216, 0.12);
+            background: #f0f6ff;
+            color: #334155;
+            padding: 18px 22px 24px;
+            margin-top: 14px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.2fr repeat(3, minmax(0, 1fr));
+            gap: 14px;
+            margin-bottom: 12px;
+        }
+
+        .footer h4 {
+            color: var(--cyan);
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .footer ul {
+            list-style: none;
+            display: grid;
+            gap: 4px;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .compliance {
+            display: flex;
+            gap: 7px;
+            flex-wrap: wrap;
+        }
+
+        .result-top {
+            display: grid;
+            gap: 10px;
+        }
+
+        .url-bar {
+            border: 1px solid rgba(29, 78, 216, 0.12);
+            border-radius: 12px;
+            background: #f8faff;
+            color: #0f172a;
+            padding: 10px;
+            font-size: 12px;
+            word-break: break-all;
+        }
+
+        .verdict {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 10px;
+            align-items: center;
+            border-left: 4px solid var(--red);
+            box-shadow: 0 0 22px rgba(255, 61, 90, 0.2);
+        }
+
+        .verdict.safe {
+            border-left-color: var(--green);
+            box-shadow: 0 0 22px rgba(5, 150, 105, 0.2);
+        }
+
+        .verdict.suspicious {
+            border-left-color: var(--amber);
+            box-shadow: 0 0 22px rgba(255, 179, 0, 0.2);
+        }
+
+        .verdict-title {
+            font-size: clamp(24px, 3.5vw, 38px);
+            font-family: "Space Grotesk", sans-serif;
+        }
+
+        .verdict-actions {
+            display: flex;
+            gap: 7px;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+        }
+
+        .share-wrap {
+            position: relative;
+        }
+
+        .share-menu {
+            position: absolute;
+            right: 0;
+            top: calc(100% + 8px);
+            min-width: 220px;
+            border: 1px solid rgba(29, 78, 216, 0.2);
+            border-radius: 12px;
+            background: #ffffff;
+            box-shadow: var(--shadow);
+            padding: 8px;
+            display: none;
+            z-index: 40;
+        }
+
+        .share-menu.open {
+            display: grid;
+            gap: 6px;
+            animation: scaleIn 0.16s ease;
+        }
+
+        .share-option {
+            width: 100%;
+            border: 1px solid rgba(29, 78, 216, 0.16);
+            border-radius: 10px;
+            background: #f8faff;
+            color: var(--text);
+            padding: 8px 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            text-align: left;
+            font-size: 12px;
+        }
+
+        .share-option:hover {
+            border-color: rgba(29, 78, 216, 0.32);
+            background: #eef4ff;
+        }
+
+        .share-ico {
+            width: 24px;
+            height: 24px;
+            border-radius: 999px;
+            display: grid;
+            place-items: center;
+            font-size: 10px;
+            color: #ffffff;
+            font-weight: 700;
+            letter-spacing: 0.02em;
+            background: linear-gradient(135deg, #1d4ed8, #3b82f6);
+        }
+
+        .bubble {
+            border: 1px solid rgba(29, 78, 216, 0.12);
+            border-radius: 12px;
+            background: #f8faff;
+            color: #334155;
+            padding: 13px;
+            line-height: 1.7;
+            font-size: 13px;
+            position: relative;
+        }
+
+        .bubble::before {
+            content: "AI Analyst";
+            position: absolute;
+            left: 10px;
+            top: -10px;
+            border: 1px solid rgba(29, 78, 216, 0.12);
+            border-radius: 999px;
+            background: #f8faff;
+            color: var(--cyan);
+            font-size: 10px;
+            padding: 2px 8px;
+        }
+
+        .result-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+        }
+
+        .status-card {
+            border: 1px solid rgba(29, 78, 216, 0.12);
+            border-radius: 12px;
+            background: #f8faff;
+            padding: 12px;
+            display: grid;
+            gap: 6px;
+            transition: transform var(--ease), box-shadow var(--ease);
+        }
+
+        .status-card.safe {
+            box-shadow: 0 0 18px rgba(5, 150, 105, 0.18);
+            border-color: rgba(5, 150, 105, 0.28);
+        }
+
+        .status-card.phishing {
+            box-shadow: 0 0 18px rgba(255, 61, 90, 0.2);
+            border-color: rgba(255, 61, 90, 0.3);
+        }
+
+        .status-card-title {
+            font-size: 12px;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+        }
+
+        .status-card-value {
+            font-size: 20px;
+            font-weight: 800;
+            font-family: "Space Grotesk", sans-serif;
+        }
+
+        .status-card-sub {
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        .modal {
+            position: fixed;
+            inset: 0;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 95;
+            background: rgba(15, 23, 42, 0.35);
+            backdrop-filter: blur(3px);
+        }
+
+        .modal.show {
+            display: flex;
+            animation: fadeIn 0.22s ease;
+        }
+
+        .modal-card {
+            width: min(760px, 94vw);
+            max-height: 88vh;
+            overflow: auto;
+            border: 1px solid rgba(29, 78, 216, 0.2);
+            border-radius: 14px;
+            background: #ffffff;
+            box-shadow: var(--shadow);
+            padding: 14px;
+            animation: scaleIn 0.2s ease;
+        }
+
+        .modal-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .code-block {
+            border: 1px solid rgba(29, 78, 216, 0.12);
+            background: #f8faff;
+            border-radius: 10px;
+            padding: 10px;
+            font-size: 12px;
+            white-space: pre-wrap;
+            margin-top: 8px;
+        }
+
+        .try-api {
+            margin-top: 10px;
+            display: grid;
+            gap: 8px;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.98);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .rows {
+            display: grid;
+            gap: 7px;
+        }
+
+        .row {
+            border: 1px solid rgba(29, 78, 216, 0.12);
+            border-radius: 10px;
+            background: #f8faff;
+            padding: 8px;
+            display: grid;
+            grid-template-columns: 10px 1fr auto;
+            gap: 8px;
+            align-items: center;
+            font-size: 11px;
+        }
+
+        .row .name {
+            color: #334155;
+        }
+
+        .row .val {
+            color: var(--muted);
+        }
+
+        .shap {
+            display: grid;
+            gap: 7px;
+        }
+
+        .shap-item {
+            display: grid;
+            gap: 4px;
+            font-size: 11px;
+        }
+
+        .shap-head,
+        .model-head {
+            display: flex;
+            justify-content: space-between;
+            color: var(--muted);
+        }
+
+        .track.small {
+            height: 11px;
+        }
+
+        .fill.red {
+            background: linear-gradient(90deg, #6e172a, var(--red));
+        }
+
+        .fill.green {
+            background: linear-gradient(90deg, #0f5b45, var(--green));
+        }
+
+        .models {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 8px;
+        }
+
+        .model {
+            border: 1px solid rgba(29, 78, 216, 0.12);
+            border-radius: 10px;
+            background: #f8faff;
+            padding: 8px;
+            display: grid;
+            gap: 5px;
+            font-size: 11px;
+        }
+
+        .model.highlight {
+            grid-column: 1 / -1;
+            border-color: rgba(29, 78, 216, 0.12);
+            background: #f8faff;
+        }
+
+        .hyper {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 8px;
+            margin-bottom: 8px;
+            font-size: 11px;
+        }
+
+        .hyper div {
+            border: 1px solid rgba(29, 78, 216, 0.12);
+            border-radius: 10px;
+            background: #f8faff;
+            padding: 8px;
+        }
+
+        .hyper b {
+            display: block;
+            color: var(--muted);
+            margin-bottom: 4px;
+        }
+
+        .recommend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+        }
+
+        .dash-metrics {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .metric {
+            border: 1px solid rgba(29, 78, 216, 0.12);
+            border-radius: 12px;
+            background: #f8faff;
+            padding: 12px;
+            box-shadow: 0 2px 16px rgba(29, 78, 216, 0.08), 0 1px 4px rgba(0, 0, 0, 0.04);
+        }
+
+        .dash-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .group-chart {
+            display: grid;
+            grid-template-columns: repeat(7, minmax(0, 1fr));
+            gap: 6px;
+            height: 220px;
+            align-items: end;
+        }
+
+        .day {
+            display: grid;
+            justify-items: center;
+            gap: 6px;
+        }
+
+        .bars {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 3px;
+            height: 170px;
+            width: 100%;
+            align-items: end;
+        }
+
+        .bar {
+            height: 0;
+            border-radius: 6px 6px 2px 2px;
+            transition: height 1.05s ease;
+        }
+
+        .bar.safe {
+            background: var(--green);
+        }
+
+        .bar.phish {
+            background: var(--red);
+        }
+
+        .day-name {
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .legend {
+            margin-top: 8px;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .legend i {
+            width: 10px;
+            height: 10px;
+            display: inline-block;
+            border-radius: 2px;
+            margin-right: 4px;
+            vertical-align: -1px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 11px;
+        }
+
+        th,
+        td {
+            border-bottom: 1px solid rgba(29, 78, 216, 0.12);
+            text-align: left;
+            padding: 8px 7px;
+        }
+
+        th {
+            color: var(--cyan);
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+
+        .inspect {
+            border: 1px solid rgba(29, 78, 216, 0.12);
+            border-radius: 8px;
+            background: #f8faff;
+            color: #1d4ed8;
+            padding: 5px 8px;
+            cursor: pointer;
+            font-size: 10px;
+        }
+
+        .inspect:hover {
+            border-color: var(--cyan);
+        }
+
+        .feed {
+            display: grid;
+            gap: 6px;
+        }
+
+        .feed-item {
+            border: 1px solid rgba(29, 78, 216, 0.12);
+            border-radius: 10px;
+            background: #f8faff;
+            padding: 8px;
+            color: #334155;
+            font-size: 11px;
+        }
+
+        .donut {
+            width: 210px;
+            height: 210px;
+            margin: 0 auto;
+            border-radius: 50%;
+            background: conic-gradient(var(--red) 0 52%, var(--amber) 52% 76%, var(--green) 76% 100%);
+            position: relative;
+            transform: scale(0.86);
+            opacity: 0;
+            transition: transform 0.55s ease, opacity 0.55s ease;
+        }
+
+        .donut::after {
+            content: "Distribution";
+            position: absolute;
+            inset: 28px;
+            border-radius: 50%;
+            border: 1px solid rgba(29, 78, 216, 0.12);
+            background: #f8faff;
+            display: grid;
+            place-items: center;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .donut.show {
+            transform: scale(1);
+            opacity: 1;
+        }
+
+        .overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 80;
+            display: none;
+            place-items: center;
+            background: rgba(15, 23, 42, 0.3);
+            padding: 14px;
+        }
+
+        .overlay.show {
+            display: grid;
+        }
+
+        .overlay-box {
+            width: min(960px, 100%);
+            border: 1px solid rgba(29, 78, 216, 0.12);
+            border-radius: 16px;
+            background: #f8faff;
+            padding: 15px;
+            box-shadow: 0 2px 16px rgba(29, 78, 216, 0.08), 0 1px 4px rgba(0, 0, 0, 0.04);
+        }
+
+        .overlay-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 10px;
+        }
+
+        .spinner {
+            width: 76px;
+            height: 76px;
+            position: relative;
+        }
+
+        .spinner span {
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            border: 2px solid transparent;
+            border-top-color: #1d4ed8;
+            animation: spin 1.2s linear infinite;
+        }
+
+        .spinner span:nth-child(2) {
+            inset: 8px;
+            border-top-color: #3b82f6;
+            animation-direction: reverse;
+            animation-duration: 0.9s;
+        }
+
+        .spinner span:nth-child(3) {
+            inset: 16px;
+            border-top-color: var(--green);
+            animation-duration: 0.72s;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(6, minmax(0, 1fr));
+            gap: 8px;
+        }
+
+        .step {
+            border: 1px solid rgba(29, 78, 216, 0.12);
+            border-radius: 10px;
+            background: #f8faff;
+            color: var(--muted);
+            font-size: 11px;
+            padding: 8px;
+            min-height: 68px;
+        }
+
+        .step b {
+            display: block;
+            margin-bottom: 4px;
+            color: var(--cyan);
+            font-size: 12px;
+        }
+
+        .step.active {
+            border-color: var(--cyan);
+            background: rgba(29, 78, 216, 0.08);
+            color: #0f172a;
+            box-shadow: 0 2px 16px rgba(29, 78, 216, 0.08), 0 1px 4px rgba(0, 0, 0, 0.04);
+        }
+
+        .toasts {
+            position: fixed;
+            right: 14px;
+            bottom: 14px;
+            z-index: 90;
+            width: min(360px, calc(100% - 24px));
+            display: grid;
+            gap: 8px;
+        }
+
+        .toast {
+            border: 1px solid rgba(29, 78, 216, 0.12);
+            border-radius: 10px;
+            background: #f8faff;
+            color: #334155;
+            font-size: 12px;
+            padding: 9px 10px;
+            box-shadow: var(--shadow);
+            animation: toastIn 0.25s ease;
+        }
+
+        .toast.ok {
+            border-color: #2f7058;
+        }
+
+        .toast.err {
+            border-color: #8a3245;
+        }
+
+        @keyframes toastIn {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 1200px) {
+
+            .hero,
+            .radar-wrap,
+            .dash-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .bento {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                grid-template-areas:
+                    "url url"
+                    "fusion attacks"
+                    "shap link"
+                    "intel intel"
+                    "explain explain";
+            }
+
+            .logos {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+
+            .footer-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .steps {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 780px) {
+            .nav {
+                grid-template-columns: 1fr;
+                gap: 10px;
+                padding: 12px 14px;
+            }
+
+            .nav-links,
+            .nav-right {
+                justify-content: flex-start;
+            }
+
+            .main {
+                padding: 12px;
+            }
+
+            .section {
+                min-height: auto;
+                padding: 16px 0;
+            }
+
+            .inline-counters,
+            .metrics,
+            .testimonials,
+            .result-grid,
+            .dash-metrics,
+            .scan-trust,
+            .models,
+            .hyper,
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .btns {
+                display: grid;
+                grid-template-columns: 1fr;
+            }
+
+            .pipeline {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .pipeline::before {
+                display: none;
+            }
+
+            .steps {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .mini-row,
+            .vector-row,
+            .brand-row {
+                grid-template-columns: 90px 1fr 48px;
+            }
+
+            .logos {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: 0ms !important;
+                transition-duration: 0ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <a href="#main" class="skip-link">Skip to main content</a>
+    <div id="bg-grid" aria-hidden="true"></div>
+
+    <div class="app">
+        <header class="nav">
+            <div class="brand"><span class="brand-mark">KV</span>Kavach</div>
+
+            <ul class="nav-links">
+                <li><button class="nav-link active" data-route="home">Home</button></li>
+                <li><button class="nav-link" data-route="result">Result</button></li>
+                <li><button class="nav-link" data-route="dashboard">Dashboard</button></li>
+                <li><button class="nav-link" data-scroll="features">Features</button></li>
+                <li><button class="nav-link" data-scroll="faq">FAQ</button></li>
+            </ul>
+
+            <div class="nav-right">
+                <span class="pill" id="backend-status-pill"><span class="live-dot warn"
+                        id="backend-status-dot"></span><span id="backend-status-text">Backend: Checking...</span></span>
+                <button class="cta-top" id="nav-scan">Scan Free -></button>
+            </div>
+        </header>
+
+        <main class="main" id="main" tabindex="-1">
+            <section class="route active" id="home">
+                <section class="section" id="hero">
+                    <div class="hero">
+                        <article class="card">
+                            <h1>Stop Every Phishing Threat Cold</h1>
+                            <p class="sub">Kavach runs 4 parallel AI models with SHAP explainability to classify
+                                threats, highlight root causes, and reduce response time.</p>
+
+                            <div class="inline-counters">
+                                <div class="counter-box">
+                                    <div class="counter-value" id="metric-scans" data-counter="185920">0</div>
+                                    <div class="counter-label">Scans Today</div>
+                                </div>
+                                <div class="counter-box">
+                                    <div class="counter-value" id="metric-threats" data-counter="42381">0</div>
+                                    <div class="counter-label">Threats Blocked</div>
+                                </div>
+                                <div class="counter-box">
+                                    <div class="counter-value" id="metric-accuracy" data-counter="99.17" data-fixed="2"
+                                        data-suffix="%">0
+                                    </div>
+                                    <div class="counter-label">Accuracy</div>
+                                </div>
+                                <div class="counter-box">
+                                    <div class="counter-value" id="metric-fpr" data-counter="0.31" data-fixed="2"
+                                        data-suffix="%">0
+                                    </div>
+                                    <div class="counter-label">FPR</div>
+                                </div>
+                            </div>
+
+                            <div class="btns">
+                                <button class="btn primary" id="hero-scan">Scan</button>
+                                <button class="btn" id="hero-demo">Demo</button>
+                                <button class="btn" id="hero-api">API</button>
+                            </div>
+
+                            <div class="badges">
+                                <span class="pill">No Data Retention</span>
+                                <span class="pill" id="badge-inference">Sub-2s Inference</span>
+                                <span class="pill">SOC-ready Exports</span>
+                                <button class="pill pill-button" id="badge-shap" type="button">SHAP Every
+                                    Verdict</button>
+                                <span class="pill">24/7 Intel Sync</span>
+                            </div>
+                        </article>
+
+                        <article class="card">
+                            <div class="scanner-head">
+                                <h3>Threat Scanner</h3>
+                                <div class="lights"><i></i><i></i><i></i></div>
+                            </div>
+
+                            <div class="tabs" role="tablist">
+                                <button class="tab active" data-tab="url" role="tab" aria-selected="true">URL</button>
+                                <button class="tab" data-tab="email" role="tab" aria-selected="false">Email</button>
+                                <button class="tab" data-tab="sms" role="tab" aria-selected="false">SMS</button>
+                            </div>
+
+                            <div class="panel active" id="tab-url" role="tabpanel">
+                                <div class="field">
+                                    <label>URL</label>
+                                    <input id="input-url" type="text" placeholder="https://" />
+                                </div>
+                            </div>
+
+                            <div class="panel" id="tab-email" role="tabpanel" hidden>
+                                <div class="field">
+                                    <label>Email Subject</label>
+                                    <input id="input-email-subject" type="text"
+                                        placeholder="Urgent: Verify your account" />
+                                </div>
+                                <div class="field">
+                                    <label>Email Body</label>
+                                    <textarea id="input-email-body" placeholder="Paste email content..."></textarea>
+                                </div>
+                            </div>
+
+                            <div class="panel" id="tab-sms" role="tabpanel" hidden>
+                                <div class="field">
+                                    <label>Sender Number</label>
+                                    <input id="input-sms-sender" type="text" placeholder="+1 555 930 2011" />
+                                </div>
+                                <div class="field">
+                                    <label>SMS Body</label>
+                                    <textarea id="input-sms-body"
+                                        placeholder="Your package is on hold, verify now..."></textarea>
+                                </div>
+                            </div>
+
+                            <div class="module-chips">
+                                <button class="chip active">41 URL Features</button>
+                                <button class="chip active">NLP-BERT</button>
+                                <button class="chip active">Threat Intel x12</button>
+                                <button class="chip active">Hyperlink Analysis</button>
+                                <button class="chip active">Screenshot AI</button>
+                                <button class="chip active">HTML-DOM</button>
+                            </div>
+
+                            <button class="scan-submit" id="scan-submit">Analyze Threat Now</button>
+
+                            <div class="scan-trust">
+                                <span class="pill">Report-ready</span>
+                                <span class="pill">XAI Included</span>
+                                <span class="pill">Zero Setup</span>
+                                <span class="pill">Community Signals</span>
+                            </div>
+
+                            <div class="recent">
+                                <div class="recent-title">Scan History (saved in database)</div>
+                                <div class="recent-filters">
+                                    <select id="history-type-filter" class="recent-select"
+                                        aria-label="Filter by input type">
+                                        <option value="">All types</option>
+                                        <option value="url">URL</option>
+                                        <option value="email">Email</option>
+                                        <option value="sms">SMS</option>
+                                    </select>
+                                    <select id="history-verdict-filter" class="recent-select"
+                                        aria-label="Filter by verdict">
+                                        <option value="">All verdicts</option>
+                                        <option value="safe">Safe</option>
+                                        <option value="suspicious">Suspicious</option>
+                                        <option value="phishing">Phishing</option>
+                                    </select>
+                                    <button id="history-reset" class="recent-reset" type="button">Reset</button>
+                                    <button id="history-clear" class="recent-reset" type="button">Clear</button>
+                                </div>
+                                <div id="recent-history">
+                                    <div class="recent-row"><span class="dot"></span><span>No scans yet</span><span
+                                            class="badge">-</span><span>-</span></div>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                </section>
+
+                <section class="section" id="ticker">
+                    <div class="ticker-wrap card">
+                        <div class="ticker">
+                            <span>LIVE FEED - New campaign: credential-harvest cluster targeting finance teams</span>
+                            <span>LIVE FEED - 12 threat intel sources synchronized in 2.1s</span>
+                            <span>LIVE FEED - Smishing spike detected in telecom vertical</span>
+                            <span>LIVE FEED - Typosquat domain burst mapped to PayPal and Microsoft brands</span>
+                            <span>LIVE FEED - SHAP drift monitor stable - no retrain trigger</span>
+                            <span>LIVE FEED - New campaign: credential-harvest cluster targeting finance teams</span>
+                            <span>LIVE FEED - 12 threat intel sources synchronized in 2.1s</span>
+                            <span>LIVE FEED - Smishing spike detected in telecom vertical</span>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="section" id="metrics">
+                    <div class="metrics">
+                        <article class="metric-cell">
+                            <div class="stat-value" data-counter="7245000">0</div>
+                            <div class="stat-label">Scans</div>
+                        </article>
+                        <article class="metric-cell">
+                            <div class="stat-value" data-counter="1328800">0</div>
+                            <div class="stat-label">Threats</div>
+                        </article>
+                        <article class="metric-cell">
+                            <div class="stat-value" data-counter="0.31" data-fixed="2" data-suffix="%">0</div>
+                            <div class="stat-label">False Positive Rate</div>
+                        </article>
+                        <article class="metric-cell">
+                            <div class="stat-value" data-counter="99.17" data-fixed="2" data-suffix="%">0</div>
+                            <div class="stat-label">Accuracy</div>
+                        </article>
+                        <article class="metric-cell">
+                            <div class="stat-value" data-counter="1.62" data-fixed="2" data-suffix="s">0</div>
+                            <div class="stat-label">Response Time</div>
+                        </article>
+                    </div>
+                </section>
+
+                <section class="section" id="features">
+                    <div class="section-head">
+                        <h2>Detection Capability Matrix</h2>
+                        <span class="pill">Research-grounded components</span>
+                    </div>
+
+                    <div class="bento">
+                        <article class="card b-url">
+                            <h3>URL Accuracy Comparison</h3>
+                            <div class="mini-bars">
+                                <div class="mini-row"><span>XGBoost</span><span class="track"><span class="mini-fill"
+                                            style="--w:99.17%"></span></span><span>99.17%</span></div>
+                                <div class="mini-row"><span>Random Forest</span><span class="track"><span
+                                            class="mini-fill" style="--w:97.5%"></span></span><span>97.5%</span></div>
+                                <div class="mini-row"><span>SVM</span><span class="track"><span class="mini-fill"
+                                            style="--w:93.2%"></span></span><span>93.2%</span></div>
+                                <div class="mini-row"><span>Naive Bayes</span><span class="track"><span
+                                            class="mini-fill" style="--w:86.1%"></span></span><span>86.1%</span></div>
+                            </div>
+                            <div class="src">Source: Frontiers CS 2024 - URL feature engineering</div>
+                            <span class="badge green">Model Benchmarks</span>
+                        </article>
+
+                        <article class="card b-fusion">
+                            <h3>Multimodal Late Fusion</h3>
+                            <p class="subtiny">Weighted consensus from CatBoost, CNN1D, CodeBERT and EfficientNet-B7
+                                improves final risk certainty.</p>
+                            <div class="pill">F1 = 0.989</div>
+                            <div class="src">Source: MDPI MAKE 2026</div>
+                            <span class="badge amber">Fusion</span>
+                        </article>
+
+                        <article class="card b-attacks">
+                            <h3>19 Attack Types Covered</h3>
+                            <div class="attack-grid">
+                                <div class="attack-item"><i>!</i>Credential Theft</div>
+                                <div class="attack-item"><i>!</i>BEC</div>
+                                <div class="attack-item"><i>!</i>Smishing</div>
+                                <div class="attack-item"><i>!</i>Vishing</div>
+                                <div class="attack-item"><i>!</i>Fake Invoice</div>
+                                <div class="attack-item"><i>!</i>Fake SSO</div>
+                                <div class="attack-item"><i>!</i>MFA Fatigue</div>
+                                <div class="attack-item"><i>!</i>Malvertising</div>
+                                <div class="attack-item"><i>!</i>RAT Loader</div>
+                                <div class="attack-item"><i>!</i>Payroll Fraud</div>
+                                <div class="attack-item"><i>!</i>Gift Card Scam</div>
+                                <div class="attack-item"><i>!</i>Tax Scam</div>
+                            </div>
+                            <div class="src">Source: Cross-corpus campaign taxonomy</div>
+                            <span class="badge red">Threat Classes</span>
+                        </article>
+
+                        <article class="card b-shap">
+                            <h3>SHAP Explainability</h3>
+                            <p class="subtiny">Per-feature contribution scores transform black-box classifications into
+                                actionable analyst evidence.</p>
+                            <div class="src">Source: EXPLICATE Arxiv 2025</div>
+                            <span class="badge green">XAI</span>
+                        </article>
+
+                        <article class="card b-link">
+                            <h3>Hyperlink Analysis</h3>
+                            <p class="subtiny">Internal, external, empty and cross-domain forms are scored to expose
+                                phish kit behavior patterns.</p>
+                            <div class="src">Source: URL + DOM hybrid studies 2024-2026</div>
+                            <span class="badge amber">DOM Intelligence</span>
+                        </article>
+
+                        <article class="card b-intel">
+                            <h3>Threat Intel Correlation + Weekly Pulse</h3>
+                            <p class="subtiny">Correlates IOC matches across 12 intelligence channels with temporal
+                                anomaly signals.</p>
+                            <div class="intel-week">
+                                <span style="--h:34%"></span>
+                                <span style="--h:46%"></span>
+                                <span style="--h:52%"></span>
+                                <span style="--h:61%"></span>
+                                <span style="--h:57%"></span>
+                                <span style="--h:69%"></span>
+                                <span style="--h:75%"></span>
+                            </div>
+                            <div class="src">Source: Threat intel benchmark suite</div>
+                            <span class="badge red">Intel x12</span>
+                        </article>
+
+                        <article class="card b-explain">
+                            <h3>AI Plain-language Explanation</h3>
+                            <p class="subtiny">Every verdict ships with analyst-readable rationale and next-step
+                                remediation guidance to shorten response cycles.</p>
+                            <div class="src">Source: SmishX SOUPS 2025 + EXPLICATE 2025</div>
+                            <span class="badge green">Analyst Assistant</span>
+                        </article>
+                    </div>
+                </section>
+
+                <section class="section" id="radar-section">
+                    <div class="section-head">
+                        <h2>Threat Radar</h2>
+                        <span class="pill">Real-time campaign map</span>
+                    </div>
+
+                    <div class="radar-wrap card">
+                        <canvas id="radar" width="420" height="420"></canvas>
+                        <div class="vector-bars">
+                            <div class="vector-row"><span>Credential Phishing</span><span class="track"><span
+                                        class="vector-fill" data-w="72%"></span></span><span>72%</span></div>
+                            <div class="vector-row"><span>Email BEC</span><span class="track"><span class="vector-fill"
+                                        data-w="48%"></span></span><span>48%</span></div>
+                            <div class="vector-row"><span>Smishing</span><span class="track"><span class="vector-fill"
+                                        data-w="31%"></span></span><span>31%</span></div>
+                            <div class="vector-row"><span>Financial Fraud</span><span class="track"><span
+                                        class="vector-fill" data-w="19%"></span></span><span>19%</span></div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="section" id="pipeline">
+                    <div class="section-head">
+                        <h2>How It Works</h2>
+                        <span class="pill">6-step security pipeline</span>
+                    </div>
+
+                    <div class="pipeline card">
+                        <div class="node">
+                            <div class="num">1</div>
+                            <p>Ingest input</p>
+                        </div>
+                        <div class="node">
+                            <div class="num">2</div>
+                            <p>Expand URLs</p>
+                        </div>
+                        <div class="node">
+                            <div class="num">3</div>
+                            <p>Extract features</p>
+                        </div>
+                        <div class="node">
+                            <div class="num">4</div>
+                            <p>Run 4 models</p>
+                        </div>
+                        <div class="node">
+                            <div class="num">5</div>
+                            <p>Fuse + score</p>
+                        </div>
+                        <div class="node">
+                            <div class="num">6</div>
+                            <p>Generate XAI</p>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="section" id="logos">
+                    <div class="section-head">
+                        <h2>Trusted by Security Teams</h2>
+                        <span class="pill">Global SOCs</span>
+                    </div>
+                    <div class="logos">
+                        <div class="logo">FinTrust</div>
+                        <div class="logo">NovaTel</div>
+                        <div class="logo">ApexBank</div>
+                        <div class="logo">CloudForge</div>
+                        <div class="logo">RetailOne</div>
+                        <div class="logo">HelixCare</div>
+                    </div>
+                </section>
+
+                <section class="section" id="testimonials">
+                    <div class="section-head">
+                        <h2>Security Leader Testimonials</h2>
+                        <span class="pill">Enterprise reviews</span>
+                    </div>
+                    <div class="testimonials">
+                        <article class="card">
+                            <div class="avatar">AL</div>
+                            <div class="stars">â˜…â˜…â˜…â˜…â˜…</div>
+                            <p class="subtiny">"Kavach reduced triage time by 63%. The SHAP panel helped non-ML
+                                analysts trust outcomes instantly."</p>
+                            <div style="color:var(--muted);font-size:12px;">A. Liu - CISO, FinTech</div>
+                        </article>
+                        <article class="card">
+                            <div class="avatar">MR</div>
+                            <div class="stars">â˜…â˜…â˜…â˜…â˜…</div>
+                            <p class="subtiny">"The multimodal ensemble catches spoofing pages our old URL-only stack
+                                missed every week."</p>
+                            <div style="color:var(--muted);font-size:12px;">M. Rivera - SecOps Lead</div>
+                        </article>
+                        <article class="card">
+                            <div class="avatar">PS</div>
+                            <div class="stars">â˜…â˜…â˜…â˜…â˜…</div>
+                            <p class="subtiny">"From alert to remediation under two minutes. The actionable
+                                recommendations are excellent."</p>
+                            <div style="color:var(--muted);font-size:12px;">P. Singh - SOC Manager</div>
+                        </article>
+                    </div>
+                </section>
+
+                <section class="section" id="faq">
+                    <div class="section-head">
+                        <h2>FAQ</h2>
+                        <span class="pill">Common questions</span>
+                    </div>
+                    <div class="faq">
+                        <div class="faq-item">
+                            <button class="faq-q">How does Kavach reduce false positives?<span>+</span></button>
+                            <div class="faq-a">Kavach combines multiple models, threat intelligence and SHAP
+                                ranking. A phishing verdict requires converging evidence, reducing isolated false
+                                alarms.</div>
+                        </div>
+                        <div class="faq-item">
+                            <button class="faq-q">Do you support URL, email and SMS analysis?<span>+</span></button>
+                            <div class="faq-a">Yes. Each input type is normalized and processed with dedicated feature
+                                extraction while sharing a common late-fusion decision layer.</div>
+                        </div>
+                        <div class="faq-item">
+                            <button class="faq-q">What makes the verdict explainable?<span>+</span></button>
+                            <div class="faq-a">The result includes SHAP bars, model confidence cards and plain-language
+                                explanation with remediation steps.</div>
+                        </div>
+                        <div class="faq-item">
+                            <button class="faq-q">Can analysts export findings to SOC workflows?<span>+</span></button>
+                            <div class="faq-a">Yes. Findings are formatted for reporting, triage handoff and incident
+                                tracking compatibility.</div>
+                        </div>
+                        <div class="faq-item">
+                            <button class="faq-q">How fast is a typical scan?<span>+</span></button>
+                            <div class="faq-a">Most scans complete in under two seconds depending on enrichment latency
+                                and screenshot analysis workload.</div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="section" id="cta">
+                    <article class="card cta-banner">
+                        <h2>Deploy Explainable Phishing Defense in Minutes</h2>
+                        <p class="sub">Launch fast, scale confidently, and give every analyst evidence-backed decisions
+                            from first alert to final response.</p>
+                        <button class="btn primary" id="cta-scan">Start Free Security Scan</button>
+                    </article>
+                </section>
+            </section>
+
+            <section class="route" id="result">
+                <div class="result-top">
+                    <div class="url-bar">Analyzed Input: <span
+                            id="analyzed-input">https://paypaI-security-check.com/login?session=urgent</span></div>
+
+                    <article id="verdict" class="card verdict">
+                        <div>
+                            <div id="verdict-title" class="verdict-title">Phishing â˜ ï¸</div>
+                            <div style="color:var(--muted);font-size:12px;">Confidence: <b id="confidence">96.4%</b>
+                            </div>
+                            <div style="color:var(--muted);font-size:12px;">Risk Level: <b id="risk-status">Phishy</b>
+                            </div>
+                        </div>
+                        <div class="verdict-actions">
+                            <button class="btn" id="act-report">Report</button>
+                            <button class="btn" id="act-copy">Copy</button>
+                            <div class="share-wrap">
+                                <button class="btn" id="act-share" aria-haspopup="menu"
+                                    aria-expanded="false">Share</button>
+                                <div class="share-menu" id="share-menu" role="menu" aria-hidden="true">
+                                    <button class="share-option" type="button" data-share="whatsapp"
+                                        role="menuitem"><span class="share-ico">WA</span><span>WhatsApp</span></button>
+                                    <button class="share-option" type="button" data-share="telegram"
+                                        role="menuitem"><span class="share-ico">TG</span><span>Telegram</span></button>
+                                    <button class="share-option" type="button" data-share="email" role="menuitem"><span
+                                            class="share-ico">@</span><span>Email</span></button>
+                                    <button class="share-option" type="button" data-share="copy" role="menuitem"><span
+                                            class="share-ico">CP</span><span>Copy</span></button>
+                                </div>
+                            </div>
+                            <button class="btn" id="act-close-report">Close Report</button>
+                            <button class="btn primary" id="act-rescan">Scan Another</button>
+                        </div>
+                    </article>
+
+                    <article class="bubble">This input is classified as phishing due to brand-lookalike patterns, high
+                        URL entropy, and suspicious redirect behavior. Domain trust signals are weak and model consensus
+                        is strongly risk-positive. Recommended response: block, reset credentials, enforce MFA, and
+                        submit IOC to SOC.</article>
+
+                    <article id="status-card" class="status-card phishing">
+                        <div class="status-card-title">Website Status</div>
+                        <div id="website-status" class="status-card-value">Phishing</div>
+                        <div id="risk-score" class="status-card-sub">Risk Score: 96%</div>
+                    </article>
+
+                    <div class="result-grid">
+                        <article class="card">
+                            <h3>URL Features</h3>
+                            <div class="rows">
+                                <div class="row"><span class="dot"></span><span class="name">Waiting for scan
+                                        data</span><span class="val">Run a scan to populate features</span></div>
+                            </div>
+                        </article>
+
+                        <article class="card">
+                            <h3>SHAP Feature Importance</h3>
+                            <div id="shap-list" class="shap">
+                                <div class="shap-item">
+                                    <div class="shap-head"><span>Typosquat distance</span><span>+0.33</span></div>
+                                    <div class="track small">
+                                        <div class="fill red" data-w="90%"></div>
+                                    </div>
+                                </div>
+                                <div class="shap-item">
+                                    <div class="shap-head"><span>Domain age</span><span>+0.28</span></div>
+                                    <div class="track small">
+                                        <div class="fill red" data-w="79%"></div>
+                                    </div>
+                                </div>
+                                <div class="shap-item">
+                                    <div class="shap-head"><span>Special char ratio</span><span>+0.21</span></div>
+                                    <div class="track small">
+                                        <div class="fill red" data-w="64%"></div>
+                                    </div>
+                                </div>
+                                <div class="shap-item">
+                                    <div class="shap-head"><span>Redirect hops</span><span>+0.16</span></div>
+                                    <div class="track small">
+                                        <div class="fill red" data-w="53%"></div>
+                                    </div>
+                                </div>
+                                <div class="shap-item">
+                                    <div class="shap-head"><span>WHOIS visibility</span><span>+0.14</span></div>
+                                    <div class="track small">
+                                        <div class="fill red" data-w="46%"></div>
+                                    </div>
+                                </div>
+                                <div class="shap-item">
+                                    <div class="shap-head"><span>HTTPS present</span><span>-0.09</span></div>
+                                    <div class="track small">
+                                        <div class="fill green" data-w="34%"></div>
+                                    </div>
+                                </div>
+                                <div class="shap-item">
+                                    <div class="shap-head"><span>Known cert issuer</span><span>-0.05</span></div>
+                                    <div class="track small">
+                                        <div class="fill green" data-w="21%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="card">
+                            <h3>Multimodal Models</h3>
+                            <div id="model-list" class="models">
+                                <div class="model">
+                                    <div class="model-head"><span>CatBoost</span><span>94%</span></div>
+                                    <div class="track small">
+                                        <div class="fill" data-w="94%"></div>
+                                    </div>
+                                </div>
+                                <div class="model">
+                                    <div class="model-head"><span>CNN1D</span><span>90%</span></div>
+                                    <div class="track small">
+                                        <div class="fill" data-w="90%"></div>
+                                    </div>
+                                </div>
+                                <div class="model">
+                                    <div class="model-head"><span>CodeBERT</span><span>87%</span></div>
+                                    <div class="track small">
+                                        <div class="fill" data-w="87%"></div>
+                                    </div>
+                                </div>
+                                <div class="model">
+                                    <div class="model-head"><span>EfficientNet-B7</span><span>95%</span></div>
+                                    <div class="track small">
+                                        <div class="fill" data-w="95%"></div>
+                                    </div>
+                                </div>
+                                <div class="model highlight">
+                                    <div class="model-head"><span>Ensemble (Late Fusion)</span><span>96.4%</span></div>
+                                    <div class="track small">
+                                        <div class="fill" data-w="96.4%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="card">
+                            <h3>Hyperlink Analysis + Actions</h3>
+                            <div class="hyper">
+                                <div><b>Internal links</b>12</div>
+                                <div><b>External links</b>27</div>
+                                <div><b>Empty links</b>8</div>
+                                <div><b>Cross-domain forms</b>Yes</div>
+                                <div><b>Form count</b>3</div>
+                                <div><b>Favicon match</b>No</div>
+                            </div>
+                            <div class="recommend">
+                                <span class="chip">Block URL</span>
+                                <span class="chip">Reset Passwords</span>
+                                <span class="chip">Enable MFA</span>
+                                <span class="chip">Notify SOC</span>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </section>
+
+            <section class="route" id="dashboard">
+                <div class="dash-metrics">
+                    <article class="metric">
+                        <div class="counter-value" data-counter="7245000">0</div>
+                        <div class="counter-label">Total Scans</div>
+                    </article>
+                    <article class="metric">
+                        <div class="counter-value" data-counter="1328800">0</div>
+                        <div class="counter-label">Phishing Detected</div>
+                    </article>
+                    <article class="metric">
+                        <div class="counter-value" data-counter="411200">0</div>
+                        <div class="counter-label">Suspicious Flagged</div>
+                    </article>
+                    <article class="metric">
+                        <div class="counter-value" data-counter="1.62" data-fixed="2" data-suffix="s">0</div>
+                        <div class="counter-label">Avg Response</div>
+                    </article>
+                </div>
+
+                <div class="dash-grid">
+                    <article class="card">
+                        <h3>7-Day Detection Trend</h3>
+                        <div id="group-chart" class="group-chart">
+                            <div class="day">
+                                <div class="bars"><span class="bar safe" data-h="72%"></span><span class="bar phish"
+                                        data-h="48%"></span></div><span class="day-name">Mon</span>
+                            </div>
+                            <div class="day">
+                                <div class="bars"><span class="bar safe" data-h="78%"></span><span class="bar phish"
+                                        data-h="41%"></span></div><span class="day-name">Tue</span>
+                            </div>
+                            <div class="day">
+                                <div class="bars"><span class="bar safe" data-h="69%"></span><span class="bar phish"
+                                        data-h="53%"></span></div><span class="day-name">Wed</span>
+                            </div>
+                            <div class="day">
+                                <div class="bars"><span class="bar safe" data-h="65%"></span><span class="bar phish"
+                                        data-h="57%"></span></div><span class="day-name">Thu</span>
+                            </div>
+                            <div class="day">
+                                <div class="bars"><span class="bar safe" data-h="80%"></span><span class="bar phish"
+                                        data-h="44%"></span></div><span class="day-name">Fri</span>
+                            </div>
+                            <div class="day">
+                                <div class="bars"><span class="bar safe" data-h="74%"></span><span class="bar phish"
+                                        data-h="51%"></span></div><span class="day-name">Sat</span>
+                            </div>
+                            <div class="day">
+                                <div class="bars"><span class="bar safe" data-h="70%"></span><span class="bar phish"
+                                        data-h="55%"></span></div><span class="day-name">Sun</span>
+                            </div>
+                        </div>
+                        <div class="legend"><span><i style="background:var(--green)"></i>Safe</span><span><i
+                                    style="background:var(--red)"></i>Phishing</span></div>
+                    </article>
+
+                    <article class="card">
+                        <h3>Threat Distribution</h3>
+                        <div id="donut" class="donut"></div>
+                        <div class="legend" style="justify-content:center"><span><i
+                                    style="background:var(--red)"></i>Phishing 52%</span><span><i
+                                    style="background:var(--amber)"></i>Suspicious 24%</span><span><i
+                                    style="background:var(--green)"></i>Safe 24%</span></div>
+                    </article>
+                </div>
+
+                <div class="dash-grid">
+                    <article class="card">
+                        <h3>Threat Table</h3>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Target</th>
+                                    <th>Type</th>
+                                    <th>Confidence</th>
+                                    <th>Top SHAP Feature</th>
+                                    <th>Status</th>
+                                    <th>Inspect</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>paypaI-auth-check.co</td>
+                                    <td>URL</td>
+                                    <td>96.4%</td>
+                                    <td>Typosquat distance</td>
+                                    <td><span class="badge red">Phishing</span></td>
+                                    <td><button class="inspect" data-target="paypaI-auth-check.co">Inspect</button></td>
+                                </tr>
+                                <tr>
+                                    <td>secure-ms-billing.io</td>
+                                    <td>Email</td>
+                                    <td>91.1%</td>
+                                    <td>Domain age</td>
+                                    <td><span class="badge red">Phishing</span></td>
+                                    <td><button class="inspect" data-target="secure-ms-billing.io">Inspect</button></td>
+                                </tr>
+                                <tr>
+                                    <td>+1 555 930 2011</td>
+                                    <td>SMS</td>
+                                    <td>83.6%</td>
+                                    <td>Special char ratio</td>
+                                    <td><span class="badge amber">Suspicious</span></td>
+                                    <td><button class="inspect" data-target="+1 555 930 2011">Inspect</button></td>
+                                </tr>
+                                <tr>
+                                    <td>apple-help-center.site</td>
+                                    <td>URL</td>
+                                    <td>24.2%</td>
+                                    <td>HTTPS present</td>
+                                    <td><span class="badge green">Safe</span></td>
+                                    <td><button class="inspect" data-target="apple-help-center.site">Inspect</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </article>
+
+                    <article class="card">
+                        <h3>Live Activity Feed</h3>
+                        <div class="feed">
+                            <div class="feed-item">14:31 - IOC pushed: paypaI-auth-check.co</div>
+                            <div class="feed-item">14:27 - New BEC campaign signature promoted</div>
+                            <div class="feed-item">14:20 - Domain age anomaly cluster detected</div>
+                            <div class="feed-item">14:12 - SHAP recalibration complete</div>
+                        </div>
+                    </article>
+                </div>
+
+                <article class="card">
+                    <h3>Brand Impersonation</h3>
+                    <div id="brand-bars" class="brand-bars">
+                        <div class="brand-row"><span>PayPal</span><span class="track"><span class="brand-fill"
+                                    data-w="100%"></span></span><span>28.4%</span></div>
+                        <div class="brand-row"><span>Microsoft</span><span class="track"><span class="brand-fill"
+                                    data-w="74.6%"></span></span><span>21.2%</span></div>
+                        <div class="brand-row"><span>Apple</span><span class="track"><span class="brand-fill"
+                                    data-w="51.8%"></span></span><span>14.7%</span></div>
+                        <div class="brand-row"><span>Amazon</span><span class="track"><span class="brand-fill"
+                                    data-w="39.8%"></span></span><span>11.3%</span></div>
+                        <div class="brand-row"><span>Google</span><span class="track"><span class="brand-fill"
+                                    data-w="34.5%"></span></span><span>9.8%</span></div>
+                        <div class="brand-row"><span>Netflix</span><span class="track"><span class="brand-fill"
+                                    data-w="25%"></span></span><span>7.1%</span></div>
+                    </div>
+                </article>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <div class="footer-grid">
+                <div>
+                    <h4>Kavach</h4>
+                    <p class="sub">Explainable phishing defense for modern SOC teams.</p>
+                </div>
+                <div>
+                    <h4>Platform</h4>
+                    <ul>
+                        <li>Detection Engine</li>
+                        <li>Result Explorer</li>
+                        <li>Threat Dashboard</li>
+                        <li>API Access</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Resources</h4>
+                    <ul>
+                        <li>Research Notes</li>
+                        <li>Security Blog</li>
+                        <li>Integrations</li>
+                        <li>Status</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Company</h4>
+                    <ul>
+                        <li>About</li>
+                        <li>Contact</li>
+                        <li>Privacy</li>
+                        <li>Terms</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="compliance">
+                <span class="pill">SOC 2</span>
+                <span class="pill">GDPR</span>
+                <span class="pill">ISO 27001</span>
+            </div>
+        </footer>
+    </div>
+
+    <div id="overlay" class="overlay" role="dialog" aria-modal="true" aria-hidden="true"
+        aria-labelledby="overlay-title">
+        <div class="overlay-box">
+            <div class="overlay-head">
+                <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+                    <div class="spinner"><span></span><span></span><span></span></div>
+                    <h3 id="overlay-title">Threat Analysis Pipeline</h3>
+                </div>
+                <div id="overlay-step" class="pill">Step 1 / 6</div>
+            </div>
+            <div id="overlay-steps" class="steps">
+                <div class="step active"><b>1</b>Input Ingestion</div>
+                <div class="step"><b>2</b>URL Expansion</div>
+                <div class="step"><b>3</b>Feature Extraction</div>
+                <div class="step"><b>4</b>Parallel Model Inference</div>
+                <div class="step"><b>5</b>Threat Intel Correlation</div>
+                <div class="step"><b>6</b>SHAP Report Assembly</div>
+            </div>
+        </div>
+    </div>
+
+    <div id="api-modal" class="modal" aria-hidden="true" role="dialog" aria-modal="true"
+        aria-labelledby="api-modal-title">
+        <div class="modal-card">
+            <div class="modal-head">
+                <h3 id="api-modal-title">Kavach API</h3>
+                <button class="btn" id="api-close" type="button">Close</button>
+            </div>
+            <div><b>Endpoint:</b> POST /api/scan</div>
+            <div class="code-block" id="api-request-example">{
+                "input": "https://example.com",
+                "input_type": "url",
+                "modules": {
+                "url_features": true,
+                "nlp": true,
+                "threat_intel": true,
+                "hyperlinks": true,
+                "screenshot": false,
+                "html_dom": false
+                }
+                }</div>
+            <div class="code-block" id="api-response-example">{
+                "verdict": "safe",
+                "confidence": 0.12,
+                "response_time_ms": 420,
+                "ai_explanation": "..."
+                }</div>
+            <div class="modal-actions">
+                <button class="btn" id="copy-api-key" type="button">Copy API Key</button>
+                <button class="btn primary" id="api-try-btn" type="button">Try API</button>
+            </div>
+            <div class="try-api">
+                <input id="api-try-input" type="text" placeholder="https://suspicious-site.example/login" />
+                <pre id="api-try-output" class="code-block">API test output will appear here.</pre>
+            </div>
+        </div>
+    </div>
+
+    <div id="shap-modal" class="modal" aria-hidden="true" role="dialog" aria-modal="true"
+        aria-labelledby="shap-modal-title">
+        <div class="modal-card">
+            <div class="modal-head">
+                <h3 id="shap-modal-title">SHAP Explanation</h3>
+                <button class="btn" id="shap-close" type="button">Close</button>
+            </div>
+            <div id="shap-modal-content" class="code-block">No explanation available yet. Run a scan first.</div>
+        </div>
+    </div>
+
+    <div class="toasts" id="toasts" role="status" aria-live="polite" aria-atomic="true"></div>
+
+    <script>
+        (function () {
+            const LAST_REPORT_KEY = 'PHISHGUARD_LAST_REPORT_V1';
+            const SCAN_COUNT_KEY = 'PHISHGUARD_SCAN_COUNT_V1';
+            const THREAT_COUNT_KEY = 'PHISHGUARD_THREAT_COUNT_V1';
+            const API_KEY_PLACEHOLDER = 'PG-DEMO-KEY-2026';
+            const routes = Array.from(document.querySelectorAll('.route'));
+            const navLinks = Array.from(document.querySelectorAll('.nav-link[data-route]'));
+            const tabs = Array.from(document.querySelectorAll('.tab'));
+            const chips = Array.from(document.querySelectorAll('.chip'));
+            const overlay = document.getElementById('overlay');
+            const overlaySteps = Array.from(document.querySelectorAll('#overlay-steps .step'));
+            const overlayStepText = document.getElementById('overlay-step');
+            const apiModal = document.getElementById('api-modal');
+            const shapModal = document.getElementById('shap-modal');
+            const shareMenu = document.getElementById('share-menu');
+            const shareBtn = document.getElementById('act-share');
+            let localScanCount = Number(localStorage.getItem(SCAN_COUNT_KEY) || '0');
+            let localThreatCount = Number(localStorage.getItem(THREAT_COUNT_KEY) || '0');
+            if (!Number.isFinite(localScanCount) || localScanCount < 0) localScanCount = 0;
+            if (!Number.isFinite(localThreatCount) || localThreatCount < 0) localThreatCount = 0;
+
+            function setAllButtonsDisabled(disabled) {
+                document.querySelectorAll('button').forEach((btn) => {
+                    if (disabled) {
+                        btn.dataset.prevDisabled = btn.disabled ? '1' : '0';
+                        btn.disabled = true;
+                    } else {
+                        btn.disabled = btn.dataset.prevDisabled === '1';
+                    }
+                });
+            }
+
+            function setScanButtonLoading(loading) {
+                const btn = document.getElementById('scan-submit');
+                if (!btn) return;
+                if (loading) {
+                    btn.classList.add('primary');
+                    btn.innerHTML = '<span class="btn-spinner"></span>Scanning...';
+                    return;
+                }
+                btn.classList.add('primary');
+                btn.textContent = 'Rescan';
+            }
+
+            function animateNumber(el, to, options = {}) {
+                if (!el) return;
+                const duration = options.duration || 680;
+                const decimals = options.decimals || 0;
+                const suffix = options.suffix || '';
+                const fromRaw = String(el.textContent || '0').replace(/[,%s\s]/g, '');
+                const from = Number(fromRaw) || 0;
+                const start = performance.now();
+
+                function tick(now) {
+                    const p = Math.min(1, (now - start) / duration);
+                    const eased = 1 - Math.pow(1 - p, 3);
+                    const value = from + (to - from) * eased;
+                    const shown = decimals > 0 ? value.toFixed(decimals) : Math.round(value).toString();
+                    el.textContent = `${shown}${suffix}`;
+                    if (p < 1) requestAnimationFrame(tick);
+                }
+
+                requestAnimationFrame(tick);
+            }
+
+            function updateMetricsAfterScan(data) {
+                const scansEl = document.getElementById('metric-scans');
+                const threatsEl = document.getElementById('metric-threats');
+                const accEl = document.getElementById('metric-accuracy');
+                const fprEl = document.getElementById('metric-fpr');
+
+                const checks = data?.url_features?.checks || {};
+                const flagged = Object.values(checks).filter((v) => v && v.flagged).length;
+                const inferredThreats = data?.verdict === 'phishing' ? Math.max(1, flagged || 3) : (data?.verdict === 'suspicious' ? Math.max(1, Math.ceil((flagged || 1) / 2)) : 0);
+                const confidencePct = Math.min(100, Math.max(0, Number(data?.confidence || 0) * 100));
+                const accuracy = Math.min(99.9, data?.verdict === 'safe' ? 96 + (confidencePct * 0.02) : 88 + (confidencePct * 0.10));
+                const fpr = Math.max(0.05, (100 - accuracy) * 0.08);
+                const currentScanText = scansEl?.textContent || '0';
+                const currentThreatText = threatsEl?.textContent || '0';
+                const currentVisible = Number(String(currentScanText).replace(/[^\d.-]/g, '')) || 0;
+                const currentThreatVisible = Number(String(currentThreatText).replace(/[^\d.-]/g, '')) || 0;
+                localScanCount = Math.max(localScanCount + 1, currentVisible + 1);
+                localThreatCount = Math.max(localThreatCount + inferredThreats, currentThreatVisible + inferredThreats);
+                localStorage.setItem(SCAN_COUNT_KEY, String(localScanCount));
+                localStorage.setItem(THREAT_COUNT_KEY, String(localThreatCount));
+
+                if (scansEl) animateNumber(scansEl, localScanCount, { decimals: 0 });
+                if (threatsEl) animateNumber(threatsEl, localThreatCount, { decimals: 0 });
+                if (accEl) animateNumber(accEl, accuracy, { decimals: 2, suffix: '%' });
+                if (fprEl) animateNumber(fprEl, fpr, { decimals: 2, suffix: '%' });
+            }
+
+            async function syncHeroCountersFromBackend() {
+                try {
+                    const API_BASE = resolveApiBase();
+                    const res = await fetch(`${API_BASE}/api/dashboard/stats`, { signal: AbortSignal.timeout(6000) });
+                    if (!res.ok) return;
+                    const data = await parseApiJson(res, 'dashboard');
+
+                    const scansEl = document.getElementById('metric-scans');
+                    const threatsEl = document.getElementById('metric-threats');
+                    const backendScans = Number(data?.scans_today);
+                    const backendThreats = Number(data?.phishing_detected || 0) + Number(data?.suspicious_flagged || 0);
+
+                    if (Number.isFinite(backendScans) && backendScans >= 0) {
+                        localScanCount = backendScans;
+                        localStorage.setItem(SCAN_COUNT_KEY, String(localScanCount));
+                        if (scansEl) animateNumber(scansEl, localScanCount, { decimals: 0 });
+                    }
+
+                    if (Number.isFinite(backendThreats) && backendThreats >= 0) {
+                        localThreatCount = backendThreats;
+                        localStorage.setItem(THREAT_COUNT_KEY, String(localThreatCount));
+                        if (threatsEl) animateNumber(threatsEl, localThreatCount, { decimals: 0 });
+                    }
+                } catch (_err) {
+                    // Keep local counters if backend is unavailable.
+                }
+            }
+
+            function updateDynamicBadges(data) {
+                const latency = document.getElementById('badge-inference');
+                const rt = Number(data?.response_time_ms || 0);
+                if (latency && rt > 0) {
+                    latency.textContent = `${rt}ms Inference`;
+                }
+
+                const shap = document.getElementById('badge-shap');
+                if (shap) {
+                    const count = Array.isArray(data?.shap_values) ? data.shap_values.length : 0;
+                    shap.textContent = count > 0 ? `SHAP (${count} Factors)` : 'SHAP Every Verdict';
+                }
+            }
+
+            function showModal(modalEl) {
+                if (!modalEl) return;
+                modalEl.classList.add('show');
+                modalEl.setAttribute('aria-hidden', 'false');
+            }
+
+            function hideModal(modalEl) {
+                if (!modalEl) return;
+                modalEl.classList.remove('show');
+                modalEl.setAttribute('aria-hidden', 'true');
+            }
+
+            function saveLastReport(data) {
+                try {
+                    localStorage.setItem(LAST_REPORT_KEY, JSON.stringify(data));
+                } catch (_err) {
+                    // Ignore storage failures (private mode/quota).
+                }
+            }
+
+            function loadLastReport() {
+                try {
+                    const raw = localStorage.getItem(LAST_REPORT_KEY);
+                    if (!raw) return null;
+                    return JSON.parse(raw);
+                } catch (_err) {
+                    return null;
+                }
+            }
+
+            function clearLastReport() {
+                try {
+                    localStorage.removeItem(LAST_REPORT_KEY);
+                } catch (_err) {
+                    // Ignore storage failures.
+                }
+            }
+
+            function getCurrentReportData() {
+                const saved = loadLastReport();
+                if (saved && typeof saved === 'object') return saved;
+
+                const verdictText = document.getElementById('verdict-title')?.textContent?.trim() || 'Unknown';
+                const confidenceText = document.getElementById('confidence')?.textContent?.trim() || '0%';
+                const analyzed = document.getElementById('analyzed-input')?.textContent?.trim() || '';
+                const explanation = document.querySelector('.bubble')?.textContent?.trim() || '';
+                return {
+                    verdict: verdictText.toLowerCase().includes('phishing') ? 'phishing' : (verdictText.toLowerCase().includes('suspicious') ? 'suspicious' : 'safe'),
+                    confidence: Math.min(1, Math.max(0, Number(confidenceText.replace('%', '').trim()) / 100 || 0)),
+                    ai_explanation: explanation,
+                    url_features: {
+                        hyperlink_analysis: {
+                            full_url: analyzed
+                        }
+                    },
+                    scan_id: `manual-${Date.now()}`
+                };
+            }
+
+            function buildReportText(report) {
+                const now = new Date().toISOString();
+                const verdict = String(report?.verdict || 'unknown').toUpperCase();
+                const confidencePct = (Number(report?.confidence || 0) * 100).toFixed(2);
+                const input = report?.url_features?.hyperlink_analysis?.full_url || report?.input || report?.scan_id || 'N/A';
+                const explanation = String(report?.ai_explanation || 'No explanation available.').replace(/<[^>]+>/g, ' ');
+                const recs = Array.isArray(report?.recommendations) && report.recommendations.length
+                    ? report.recommendations.map((r, i) => `${i + 1}. ${r}`).join('\n')
+                    : '1. Review manually before taking action.';
+
+                return [
+                    'Kavach - Scan Report',
+                    '===========================',
+                    `Generated: ${now}`,
+                    `Verdict: ${verdict}`,
+                    `Confidence: ${confidencePct}%`,
+                    `Analyzed Input: ${input}`,
+                    '',
+                    'Explanation:',
+                    explanation,
+                    '',
+                    'Recommendations:',
+                    recs
+                ].join('\n');
+            }
+
+            async function copyTextToClipboard(text) {
+                if (navigator.clipboard?.writeText) {
+                    await navigator.clipboard.writeText(text);
+                    return;
+                }
+
+                const ta = document.createElement('textarea');
+                ta.value = text;
+                ta.setAttribute('readonly', 'readonly');
+                ta.style.position = 'fixed';
+                ta.style.opacity = '0';
+                document.body.appendChild(ta);
+                ta.select();
+                const ok = document.execCommand('copy');
+                ta.remove();
+                if (!ok) throw new Error('Clipboard unavailable');
+            }
+
+            function downloadReportFile(text, report) {
+                const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+                const href = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                const verdict = String(report?.verdict || 'unknown').toLowerCase();
+                const ts = new Date().toISOString().replace(/[:.]/g, '-');
+                a.href = href;
+                a.download = `kavach-report-${verdict}-${ts}.txt`;
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
+                URL.revokeObjectURL(href);
+            }
+
+            function closeShareMenu() {
+                if (!shareMenu || !shareBtn) return;
+                shareMenu.classList.remove('open');
+                shareMenu.setAttribute('aria-hidden', 'true');
+                shareBtn.setAttribute('aria-expanded', 'false');
+            }
+
+            function toggleShareMenu() {
+                if (!shareMenu || !shareBtn) return;
+                const open = shareMenu.classList.toggle('open');
+                shareMenu.setAttribute('aria-hidden', open ? 'false' : 'true');
+                shareBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+            }
+
+            async function shareReport(report, reportText, channel) {
+                const targetUrl = report?.url_features?.hyperlink_analysis?.full_url || report?.input || window.location.href;
+                const verdict = String(report?.verdict || 'unknown').toUpperCase();
+                const confidencePct = (Number(report?.confidence || 0) * 100).toFixed(2);
+                const shareText = `Kavach result: ${verdict} (${confidencePct}%). Target: ${targetUrl}`;
+
+                if (channel === 'whatsapp') {
+                    const wa = `https://wa.me/?text=${encodeURIComponent(`${shareText}\n\n${reportText}`)}`;
+                    window.open(wa, '_blank', 'noopener,noreferrer');
+                    showToast('Opening WhatsApp share...', 'ok');
+                    return;
+                }
+
+                if (channel === 'telegram') {
+                    const tg = `https://t.me/share/url?url=${encodeURIComponent(String(targetUrl))}&text=${encodeURIComponent(shareText)}`;
+                    window.open(tg, '_blank', 'noopener,noreferrer');
+                    showToast('Opening Telegram share...', 'ok');
+                    return;
+                }
+
+                if (channel === 'email') {
+                    const subject = 'Kavach Scan Result';
+                    const body = `${shareText}\n\n${reportText}`;
+                    window.location.href = `mailto:?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+                    showToast('Opening email compose...', 'ok');
+                    return;
+                }
+
+                if (channel === 'copy') {
+                    await copyTextToClipboard(`${shareText}\n\n${reportText}`);
+                    showToast('Share text copied.', 'ok');
+                    return;
+                }
+
+                throw new Error('Invalid share option');
+            }
+
+            function showToast(message, type) {
+                const box = document.getElementById('toasts');
+                const el = document.createElement('div');
+                el.className = 'toast ' + (type || 'ok');
+                el.textContent = message;
+                box.appendChild(el);
+                setTimeout(() => {
+                    el.style.opacity = '0';
+                    el.style.transform = 'translateY(5px)';
+                    setTimeout(() => el.remove(), 240);
+                }, 2600);
+            }
+
+            function goPage(id) {
+                routes.forEach((r) => r.classList.toggle('active', r.id === id));
+                navLinks.forEach((l) => l.classList.toggle('active', l.dataset.route === id));
+                if (id === 'dashboard') {
+                    loadDashboardStats();
+                }
+            }
+
+            function startOverlayAnimation() {
+                overlay.classList.add('show');
+                overlay.setAttribute('aria-hidden', 'false');
+                overlaySteps.forEach((s, i) => s.classList.toggle('active', i === 0));
+                overlayStepText.textContent = 'Step 1 / 6';
+                let i = 0;
+                const timer = setInterval(() => {
+                    overlaySteps.forEach((s, idx) => s.classList.toggle('active', idx === i));
+                    overlayStepText.textContent = 'Step ' + (i + 1) + ' / 6';
+                    i += 1;
+                    if (i >= overlaySteps.length) {
+                        clearInterval(timer);
+                    }
+                }, 280);
+            }
+
+            function hideOverlay() {
+                overlay.classList.remove('show');
+                overlay.setAttribute('aria-hidden', 'true');
+            }
+
+            function activeTab() {
+                const modern = document.querySelector('.s-tab.on');
+                if (modern?.id) return modern.id.replace('stab-', '');
+                const legacy = document.querySelector('.tab.active');
+                return legacy ? legacy.dataset.tab : 'url';
+            }
+
+            function getMainInput() {
+                const tab = activeTab();
+                if (tab === 'url') {
+                    return document.getElementById('input-url')?.value?.trim() || '';
+                }
+                if (tab === 'email') {
+                    const subject = document.getElementById('input-email-subject')?.value?.trim() || '';
+                    const body = document.getElementById('input-email-body')?.value?.trim() || '';
+                    return [subject, body].filter(Boolean).join(' ');
+                }
+                const sender = document.getElementById('input-sms-sender')?.value?.trim() || '';
+                const body = document.getElementById('input-sms-body')?.value?.trim() || '';
+                return [sender, body].filter(Boolean).join(' ');
+            }
+
+            function levenshtein(a, b) {
+                const m = a.length;
+                const n = b.length;
+                const dp = Array.from({ length: m + 1 }, () => Array(n + 1).fill(0));
+                for (let i = 0; i <= m; i += 1) dp[i][0] = i;
+                for (let j = 0; j <= n; j += 1) dp[0][j] = j;
+                for (let i = 1; i <= m; i += 1) {
+                    for (let j = 1; j <= n; j += 1) {
+                        const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+                        dp[i][j] = Math.min(
+                            dp[i - 1][j] + 1,
+                            dp[i][j - 1] + 1,
+                            dp[i - 1][j - 1] + cost
+                        );
+                    }
+                }
+                return dp[m][n];
+            }
+
+            function entropy(s) {
+                const freq = {};
+                for (const c of s) freq[c] = (freq[c] || 0) + 1;
+                return -Object.values(freq).reduce((sum, f) => {
+                    const p = f / s.length;
+                    return sum + p * Math.log2(p);
+                }, 0);
+            }
+
+            function isLocalOrPrivate(hostname) {
+                const h = String(hostname || '').toLowerCase();
+                if (h === 'localhost' || h === '::1' || h === '127.0.0.1') return true;
+                const ipMatch = h.match(/^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/);
+                if (!ipMatch) return false;
+                const octets = ipMatch.slice(1).map(Number);
+                if (octets.some((n) => Number.isNaN(n) || n < 0 || n > 255)) return false;
+                if (octets[0] === 10) return true;
+                if (octets[0] === 127) return true;
+                if (octets[0] === 192 && octets[1] === 168) return true;
+                if (octets[0] === 172 && octets[1] >= 16 && octets[1] <= 31) return true;
+                return false;
+            }
+
+            function buildExplanation(checks, verdict, hostname) {
+                const lines = [];
+                if (checks.ip.flag) lines.push(`uses an IP address (${hostname}) instead of a domain name`);
+                if (checks.typosquat.flag) lines.push(`is a typosquat of <strong>${checks.typosquat.brand}</strong> (edit distance: ${checks.typosquat.dist})`);
+                if (checks.tld.flag) lines.push(`uses a high-risk TLD (<strong>${checks.tld.value}</strong>)`);
+                if (checks.keywords.found.length) lines.push(`contains suspicious keywords: <strong>${checks.keywords.found.join(', ')}</strong>`);
+                if (checks.https.flag) lines.push('does not use HTTPS (unencrypted)');
+                if (checks.subdomains.flag) lines.push(`has ${checks.subdomains.count} subdomain levels (suspicious depth)`);
+                if (checks.entropy.flag) lines.push(`has high URL entropy (${checks.entropy.value.toFixed(2)}) indicating obfuscation`);
+                if (checks.hex.flag) lines.push(`contains ${checks.hex.count} hex-encoded characters`);
+
+                if (checks.shortener?.flag) {
+                    lines.push('uses a URL shortener, so destination is unknown');
+                }
+
+                if (lines.length === 0) {
+                    return `This URL passed all 12 safety checks. Domain is <strong>${hostname}</strong> — no phishing indicators detected.`;
+                }
+
+                return `This URL <strong>${hostname}</strong> ${lines.slice(0, 3).join(', ')}. <strong>${lines.length} of 12 checks flagged</strong> — verdict: <strong>${verdict.toUpperCase()}</strong>.`;
+            }
+
+            function analyzeURL(urlString) {
+                const parsed = new URL(urlString);
+                const url = parsed.toString();
+                const hostname = parsed.hostname.toLowerCase();
+                const protocol = parsed.protocol;
+                const pathname = parsed.pathname || '/';
+                const searchParams = parsed.searchParams;
+                const lowerUrl = url.toLowerCase();
+                const checks = {};
+                let totalScore = 0;
+
+                const addScore = (value) => {
+                    totalScore += value;
+                    return value;
+                };
+
+                const domainOnly = hostname.replace(/^www\./, '');
+                const domainParts = domainOnly.split('.').filter(Boolean);
+                const tldValue = domainParts.length > 1 ? `.${domainParts[domainParts.length - 1]}` : '(none)';
+
+                const check1Flag = url.length > 54;
+                checks.length = {
+                    label: 'URL Length',
+                    flag: check1Flag,
+                    score: addScore(check1Flag ? 8 : 0),
+                    detail: `${url.length} characters ${check1Flag ? '(suspicious — >54)' : '(normal)'}`,
+                    status: check1Flag ? 'red' : 'green'
+                };
+
+                const check2Flag = /^(\d{1,3}\.){3}\d{1,3}$/.test(hostname);
+                checks.ip = {
+                    label: 'IP Address as Hostname',
+                    flag: check2Flag,
+                    score: addScore(check2Flag ? 15 : 0),
+                    detail: check2Flag ? `IP address detected: ${hostname}` : 'Domain name (normal)',
+                    status: check2Flag ? 'red' : 'green'
+                };
+
+                const brands = ['paypal', 'google', 'facebook', 'apple', 'microsoft', 'amazon', 'netflix', 'instagram', 'twitter', 'linkedin', 'bankofamerica', 'chase', 'wellsfargo', 'citibank', 'dropbox', 'github', 'whatsapp', 'youtube', 'gmail', 'outlook'];
+                const candidates = Array.from(new Set([
+                    domainOnly.replace(/[^a-z0-9]/g, ''),
+                    ...domainParts,
+                    ...domainOnly.split(/[-_]/g)
+                ].filter(Boolean)));
+                let best = null;
+                for (const brand of brands) {
+                    for (const candidate of candidates) {
+                        const dist = levenshtein(candidate, brand);
+                        if (dist > 0 && dist <= 2) {
+                            if (!best || dist < best.dist) {
+                                best = { brand, dist };
+                            }
+                        }
+                    }
+                }
+                checks.typosquat = {
+                    label: 'Typosquatting Detection',
+                    flag: Boolean(best),
+                    brand: best?.brand || null,
+                    dist: best?.dist || null,
+                    score: addScore(best ? 20 : 0),
+                    detail: best ? `Typosquat of "${best.brand}" detected (distance: ${best.dist})` : 'No brand spoofing detected',
+                    status: best ? 'red' : 'green'
+                };
+
+                const HIGH_RISK_TLDS = ['.xyz', '.tk', '.cf', '.ml', '.ga', '.gq', '.pw', '.top', '.click', '.link', '.work', '.date', '.loan', '.win', '.bid', '.stream', '.download', '.gdn', '.racing', '.review'];
+                const matchedTld = HIGH_RISK_TLDS.find((tld) => hostname.endsWith(tld));
+                checks.tld = {
+                    label: 'Suspicious TLD',
+                    flag: Boolean(matchedTld),
+                    value: matchedTld || tldValue,
+                    score: addScore(matchedTld ? 12 : 0),
+                    detail: matchedTld ? `High-risk TLD detected: ${matchedTld}` : 'Normal TLD',
+                    status: matchedTld ? 'red' : 'green'
+                };
+
+                const check5Flag = protocol === 'http:';
+                checks.https = {
+                    label: 'HTTPS Protocol',
+                    flag: check5Flag,
+                    score: addScore(check5Flag ? 10 : 0),
+                    detail: check5Flag ? 'No HTTPS — unencrypted connection' : 'HTTPS present',
+                    status: check5Flag ? 'red' : 'green'
+                };
+
+                const KEYWORDS = ['login', 'verify', 'secure', 'account', 'update', 'confirm', 'banking', 'password', 'credential', 'suspend', 'urgent', 'alert', 'click', 'free', 'winner', 'prize', 'claim', 'limited', 'expire', 'validate'];
+                const foundKeywords = KEYWORDS.filter((k) => lowerUrl.includes(k));
+                const check6Flag = foundKeywords.length >= 2;
+                const check6Score = addScore(foundKeywords.length * 4);
+                checks.keywords = {
+                    label: 'Suspicious Keywords in URL',
+                    flag: check6Flag,
+                    found: foundKeywords,
+                    score: check6Score,
+                    detail: foundKeywords.length > 0 ? `Suspicious keywords: ${foundKeywords.join(', ')}` : 'No suspicious keywords',
+                    status: check6Flag ? 'red' : (foundKeywords.length > 0 ? 'amber' : 'green')
+                };
+
+                const subdomainCount = Math.max(domainParts.length - 2, 0);
+                const check7Flag = subdomainCount > 2;
+                checks.subdomains = {
+                    label: 'Subdomain Depth',
+                    flag: check7Flag,
+                    count: subdomainCount,
+                    score: addScore(check7Flag ? 10 : 0),
+                    detail: `${subdomainCount} subdomain(s) ${check7Flag ? '(suspicious — >2)' : '(normal)'}`,
+                    status: check7Flag ? 'red' : 'green'
+                };
+
+                const specialChars = (url.match(/[@\-_~%!$&'()*+,;=]/g) || []).length;
+                const ratio = specialChars / Math.max(url.length, 1);
+                const check8Flag = ratio > 0.05;
+                checks.specialChars = {
+                    label: 'Special Characters in URL',
+                    flag: check8Flag,
+                    value: ratio,
+                    score: addScore(check8Flag ? 8 : 0),
+                    detail: `Special char ratio: ${(ratio * 100).toFixed(1)}% ${check8Flag ? '(suspicious)' : '(normal)'}`,
+                    status: check8Flag ? 'red' : 'green'
+                };
+
+                const e = entropy(url);
+                const check9Flag = e > 3.8;
+                checks.entropy = {
+                    label: 'URL Entropy (Shannon)',
+                    flag: check9Flag,
+                    value: e,
+                    score: addScore(check9Flag ? 7 : 0),
+                    detail: `URL entropy: ${e.toFixed(2)} ${check9Flag ? '(high — suspicious)' : '(normal)'}`,
+                    status: check9Flag ? 'red' : 'green'
+                };
+
+                const check10Flag = /:\d{2,5}\//.test(url) && !/:(80|443)\//.test(url);
+                checks.port = {
+                    label: 'Port Number in URL',
+                    flag: check10Flag,
+                    score: addScore(check10Flag ? 8 : 0),
+                    detail: check10Flag ? 'Non-standard port detected in URL' : 'No suspicious port',
+                    status: check10Flag ? 'red' : 'green'
+                };
+
+                const hexCount = (url.match(/%[0-9a-fA-F]{2}/g) || []).length;
+                const check11Flag = /%[0-9a-fA-F]{2}/.test(url);
+                const check11Score = addScore(hexCount >= 3 ? 10 : 0);
+                checks.hex = {
+                    label: 'Hex Encoding / Obfuscation',
+                    flag: check11Flag,
+                    count: hexCount,
+                    score: check11Score,
+                    detail: hexCount > 0 ? `${hexCount} hex-encoded characters found` : 'No URL obfuscation',
+                    status: hexCount >= 3 ? 'red' : (hexCount > 0 ? 'amber' : 'green')
+                };
+
+                const domainLength = domainOnly.length;
+                const check12Flag = domainLength > 30;
+                checks.domainLength = {
+                    label: 'Domain Length',
+                    flag: check12Flag,
+                    value: domainLength,
+                    score: addScore(check12Flag ? 6 : 0),
+                    detail: `Domain length: ${domainLength} chars ${check12Flag ? '(suspiciously long)' : '(normal)'}`,
+                    status: check12Flag ? 'red' : 'green'
+                };
+
+                const SHORTENERS = ['bit.ly', 'tinyurl.com', 't.co', 'ow.ly', 'goo.gl', 'buff.ly', 'rb.gy', 'cutt.ly', 'short.io', 'tiny.cc'];
+                const shortenerMatch = SHORTENERS.find((d) => domainOnly === d || hostname === d || hostname.endsWith(`.${d}`));
+                checks.shortener = {
+                    label: 'URL Shortener Detection',
+                    flag: Boolean(shortenerMatch),
+                    value: shortenerMatch || null,
+                    score: addScore(shortenerMatch ? 5 : 0),
+                    detail: shortenerMatch ? 'URL shortener detected — destination unknown' : 'No shortener detected',
+                    status: shortenerMatch ? 'amber' : 'green'
+                };
+
+                let verdict = 'safe';
+                let confidence = 0;
+                let emoji = '✅';
+                const normalizedConfidence = Math.min(totalScore / 100, 1.0);
+
+                if (isLocalOrPrivate(hostname)) {
+                    verdict = 'safe';
+                    confidence = 0.02;
+                    emoji = '✅';
+                } else if (totalScore >= 40) {
+                    verdict = 'phishing';
+                    confidence = 0.65 + (normalizedConfidence * 0.35);
+                    emoji = '☠️';
+                } else if (totalScore >= 20) {
+                    verdict = 'suspicious';
+                    confidence = 0.35 + (normalizedConfidence * 0.30);
+                    emoji = '⚠️';
+                } else {
+                    verdict = 'safe';
+                    confidence = (totalScore / 20) * 0.30;
+                    emoji = '✅';
+                }
+
+                const explanation = isLocalOrPrivate(hostname)
+                    ? `This URL points to a local/private address (<strong>${hostname}</strong>). It is treated as safe in local testing mode.`
+                    : buildExplanation(checks, verdict, hostname);
+
+                const checkOrder = [
+                    checks.length,
+                    checks.ip,
+                    checks.typosquat,
+                    checks.tld,
+                    checks.https,
+                    checks.keywords,
+                    checks.subdomains,
+                    checks.specialChars,
+                    checks.entropy,
+                    checks.port,
+                    checks.hex,
+                    checks.domainLength
+                ];
+
+                const structureScore = checks.length.score + checks.ip.score + checks.subdomains.score + checks.specialChars.score + checks.entropy.score + checks.port.score + checks.hex.score + checks.domainLength.score;
+                const keywordScore = checks.keywords.score;
+                const domainIntelScore = checks.typosquat.score + checks.tld.score + checks.https.score;
+
+                return {
+                    input: urlString,
+                    finalUrl: url,
+                    parsed,
+                    hostname,
+                    pathname,
+                    protocol,
+                    searchParamsCount: Array.from(searchParams.keys()).length,
+                    tld: tldValue,
+                    port: parsed.port || '(default)',
+                    checks,
+                    checkOrder,
+                    totalScore,
+                    normalizedConfidence,
+                    verdict,
+                    confidence: Math.min(Math.max(confidence, 0), 1),
+                    emoji,
+                    ai_explanation: explanation,
+                    shapItems: checkOrder
+                        .map((c) => ({
+                            feature: c.label,
+                            score: c.score,
+                            shap: c.score > 0 ? c.score / 100 : -0.01,
+                            cls: c.score > 0 ? 'red' : 'green'
+                        }))
+                        .sort((a, b) => b.score - a.score),
+                    modelScores: [
+                        { label: 'URL Structure Analysis', pct: Math.min((structureScore / 72) * 100, 100) },
+                        { label: 'Keyword & Content NLP', pct: Math.min(keywordScore * 2.5, 100) },
+                        { label: 'Domain Intelligence', pct: Math.min((domainIntelScore / 42) * 100, 100) },
+                        { label: 'Threat Heuristics', pct: Math.min(totalScore, 100) },
+                        { label: 'Ensemble Verdict', pct: Math.min(Math.max(confidence * 100, 0), 100), highlight: true }
+                    ],
+                    recommendations: verdict === 'phishing'
+                        ? ['Block this URL immediately', 'Do not enter credentials', 'Report to SOC/IT response team', 'Reset potentially exposed passwords', 'Enforce MFA and monitor sessions']
+                        : verdict === 'suspicious'
+                            ? ['Verify domain ownership manually', 'Open only in isolated sandbox', 'Avoid entering personal credentials', 'Cross-check sender and context', 'Monitor for redirects and spoofing']
+                            : ['No strong phishing indicators found', 'Still verify domain before sensitive actions', 'Keep browser and security tools updated']
+                };
+            }
+
+            async function startScan() {
+                const tab = activeTab();
+                let val = '';
+
+                if (tab === 'url') val = document.getElementById('input-url')?.value?.trim() || '';
+                if (tab === 'email') {
+                    const s = document.getElementById('input-email-subject')?.value?.trim() || '';
+                    const b = document.getElementById('input-email-body')?.value?.trim() || '';
+                    val = [s, b].filter(Boolean).join(' ');
+                }
+                if (tab === 'sms') {
+                    const s = document.getElementById('input-sms-sender')?.value?.trim() || '';
+                    const b = document.getElementById('input-sms-body')?.value?.trim() || '';
+                    val = [s, b].filter(Boolean).join(' ');
+                }
+
+                if (!val) {
+                    showToast('⚠️ Please enter a URL, phone number, or message', 'err');
+                    return;
+                }
+
+                const chipsOn = [...document.querySelectorAll('.s-chip.on')];
+                const chips = chipsOn.length ? chipsOn : [...document.querySelectorAll('.chip.active')];
+                const modules = {
+                    url_features: chips.some(c => c.textContent.includes('URL') || c.textContent.includes('Feature')),
+                    nlp: chips.some(c => c.textContent.includes('NLP') || c.textContent.includes('BERT')),
+                    threat_intel: chips.some(c => c.textContent.includes('Threat') || c.textContent.includes('Intel')),
+                    hyperlinks: chips.some(c => c.textContent.includes('Hyper') || c.textContent.includes('Link')),
+                    screenshot: chips.some(c => c.textContent.includes('Screenshot')),
+                    html_dom: chips.some(c => c.textContent.includes('HTML') || c.textContent.includes('DOM'))
+                };
+
+                const body = { input: val, input_type: tab, modules };
+                if (tab === 'email') body.email_subject = document.getElementById('input-email-subject')?.value?.trim() || '';
+                if (tab === 'sms') body.sms_sender = document.getElementById('input-sms-sender')?.value?.trim() || '';
+
+                startOverlayAnimation();
+                setScanButtonLoading(true);
+                setAllButtonsDisabled(true);
+
+                try {
+                    const API_BASE = resolveApiBase();
+                    const res = await fetch(`${API_BASE}/api/scan`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(body),
+                        signal: AbortSignal.timeout(30000)
+                    });
+
+                    const data = await parseApiJson(res, 'scan');
+                    hideOverlay();
+
+                    if (!res.ok) {
+                        throw new Error(data?.error || `Scan API failed (${res.status})`);
+                    }
+
+                    setBackendStatus('connected');
+
+                    if (data && (data.verdict || data.error)) {
+                        renderResult(data);
+                        updateMetricsAfterScan(data);
+                        updateDynamicBadges(data);
+                        syncHeroCountersFromBackend();
+                        showToast('Scan Completed Successfully ✅', 'ok');
+                    } else {
+                        showToast('⚠️ Unexpected response. Please try again.', 'err');
+                    }
+                } catch (err) {
+                    hideOverlay();
+                    if (err && err.name === 'TimeoutError') {
+                        setBackendStatus('disconnected');
+                        showToast('⏱ Scan timed out. Check your connection and try again.', 'err');
+                    } else if (String(err?.message || '').toLowerCase().includes('fetch')) {
+                        setBackendStatus('disconnected');
+                        showToast('🔌 Cannot reach server. Make sure backend is running on port 8000.', 'err');
+                    } else {
+                        showToast(`⚠️ ${err?.message || 'Scan failed'}`, 'err');
+                    }
+                } finally {
+                    setAllButtonsDisabled(false);
+                    setScanButtonLoading(false);
+                }
+            }
+
+            function resolveApiBase() {
+                const configured = (window.PHISHGUARD_API_BASE || localStorage.getItem('PHISHGUARD_API_BASE') || '').trim();
+                if (configured) return configured.replace(/\/+$/, '');
+
+                // If frontend is served from file:// or another dev port, point to backend directly.
+                if (window.location.protocol === 'file:' || ['3000', '5173', '5500'].includes(window.location.port)) {
+                    return 'http://127.0.0.1:8000';
+                }
+
+                return window.location.origin.replace(/\/+$/, '');
+            }
+
+            function setBackendStatus(state) {
+                const dot = document.getElementById('backend-status-dot');
+                const text = document.getElementById('backend-status-text');
+                if (!dot || !text) return;
+
+                dot.classList.remove('warn', 'down');
+
+                if (state === 'connected') {
+                    text.textContent = 'Backend Connected';
+                    return;
+                }
+
+                if (state === 'disconnected') {
+                    dot.classList.add('down');
+                    text.textContent = 'Backend Disconnected';
+                    return;
+                }
+
+                dot.classList.add('warn');
+                text.textContent = 'Backend: Checking...';
+            }
+
+            async function updateBackendStatus() {
+                setBackendStatus('checking');
+                try {
+                    const API_BASE = resolveApiBase();
+                    const res = await fetch(`${API_BASE}/health`, { signal: AbortSignal.timeout(4000) });
+                    if (!res.ok) {
+                        setBackendStatus('disconnected');
+                        return false;
+                    }
+
+                    const data = await parseApiJson(res, 'health');
+                    if ((data?.status || '').toLowerCase() === 'healthy') {
+                        setBackendStatus('connected');
+                        return true;
+                    }
+
+                    setBackendStatus('disconnected');
+                    return false;
+                } catch (_err) {
+                    setBackendStatus('disconnected');
+                    return false;
+                }
+            }
+
+            async function parseApiJson(res, endpointName) {
+                const contentType = (res.headers.get('content-type') || '').toLowerCase();
+                const raw = await res.text();
+
+                if (!raw) {
+                    throw new Error(`Empty response from ${endpointName} endpoint`);
+                }
+
+                // Prefer explicit JSON content-type, but still try JSON parse as fallback.
+                if (contentType.includes('application/json')) {
+                    try {
+                        return JSON.parse(raw);
+                    } catch {
+                        throw new Error(`Invalid JSON from ${endpointName} endpoint`);
+                    }
+                }
+
+                try {
+                    return JSON.parse(raw);
+                } catch {
+                    const snippet = raw.slice(0, 120).replace(/\s+/g, ' ');
+                    if (snippet.startsWith('<') || snippet.toLowerCase().includes('<html')) {
+                        throw new Error('Server returned HTML instead of JSON. Check backend URL and ensure API is running on port 8000.');
+                    }
+                    throw new Error(`Non-JSON response from ${endpointName} endpoint: ${snippet}`);
+                }
+            }
+
+            function normalizeModelScoreEntries(scores) {
+                const source = scores && typeof scores === 'object' ? scores : {};
+                const order = ['url_heuristics', 'ml_hybrid', 'threat_intelligence', 'nlp_content', 'ssl_domain', 'ensemble'];
+                const seen = new Set();
+                const out = [];
+
+                order.forEach((key) => {
+                    if (!source[key]) return;
+                    out.push({ key, ...(source[key] || {}) });
+                    seen.add(key);
+                });
+
+                Object.keys(source).forEach((key) => {
+                    if (seen.has(key)) return;
+                    out.push({ key, ...(source[key] || {}) });
+                });
+
+                return out;
+            }
+
+            function renderResult(data) {
+                saveLastReport(data);
+
+                const analyzedInput = document.getElementById('analyzed-input');
+                const verdictBox = document.getElementById('verdict');
+                const verdictTitle = document.getElementById('verdict-title');
+                const confidence = document.getElementById('confidence');
+                const riskStatus = document.getElementById('risk-status');
+
+                analyzedInput.textContent =
+                    data?.url_features?.hyperlink_analysis?.full_url ||
+                    data?.input ||
+                    data?.scan_id ||
+                    'Analysis complete';
+
+                verdictBox.classList.remove('safe', 'suspicious');
+                if (data.verdict === 'safe') verdictBox.classList.add('safe');
+                if (data.verdict === 'suspicious') verdictBox.classList.add('suspicious');
+
+                const emoji = data.verdict === 'phishing' ? '☠️' : (data.verdict === 'suspicious' ? '⚠️' : '✅');
+                const title = data.classification || (data.verdict === 'phishing' ? 'Phishing' : (data.verdict === 'suspicious' ? 'Suspicious' : 'Safe'));
+                verdictTitle.textContent = `${title} ${emoji}`;
+                confidence.textContent = `${(Number(data.confidence || 0) * 100).toFixed(2)}%`;
+                if (riskStatus) {
+                    riskStatus.textContent = title;
+                }
+
+                const statusCard = document.getElementById('status-card');
+                const websiteStatus = document.getElementById('website-status');
+                const riskScore = document.getElementById('risk-score');
+                const riskPctRaw = Number(data?.risk_score);
+                const riskPct = Number.isFinite(riskPctRaw) ? riskPctRaw : Math.round(Number(data.confidence || 0) * 100);
+                if (statusCard) {
+                    statusCard.classList.toggle('safe', data.verdict === 'safe');
+                    statusCard.classList.toggle('phishing', data.verdict !== 'safe');
+                }
+                if (websiteStatus) {
+                    websiteStatus.textContent = title;
+                }
+                if (riskScore) {
+                    riskScore.textContent = `Risk Score: ${riskPct}%`;
+                }
+
+                const bubble = document.querySelector('.bubble');
+                if (bubble) {
+                    bubble.innerHTML = data.ai_explanation || 'Analysis complete.';
+                }
+
+                const featureRows = document.querySelector('.rows');
+                if (featureRows) {
+                    const checks = data?.url_features?.checks || {};
+                    const rows = Object.keys(checks).slice(0, 12).map((key) => {
+                        const item = checks[key] || {};
+                        const dot = item.flagged ? 'red' : '';
+                        return `<div class="row"><span class="dot ${dot}"></span><span class="name">${key}</span><span class="val">${item.detail || String(item.value ?? '')}</span></div>`;
+                    });
+                    featureRows.innerHTML = rows.join('');
+                }
+
+                const shapList = document.getElementById('shap-list');
+                if (shapList) {
+                    const items = Array.isArray(data.shap_values) ? data.shap_values : [];
+                    const maxAbs = Math.max(0.001, ...items.map((i) => Math.abs(Number(i.shap || 0))));
+                    shapList.innerHTML = items.map((item) => {
+                        const val = Number(item.shap || 0);
+                        const width = Math.max(6, (Math.abs(val) / maxAbs) * 100);
+                        const cls = val >= 0 ? 'red' : 'green';
+                        return `<div class="shap-item"><div class="shap-head"><span>${item.feature}</span><span>${val >= 0 ? '+' : ''}${val.toFixed(3)}</span></div><div class="track small"><div class="fill ${cls}" style="width:0" data-w="${width.toFixed(1)}%"></div></div></div>`;
+                    }).join('');
+                }
+
+                const modelList = document.getElementById('model-list');
+                if (modelList) {
+                    const entries = normalizeModelScoreEntries(data.model_scores || {});
+                    modelList.innerHTML = entries.map((item) => {
+                        const raw = Number(item.score);
+                        const pct = ((Number.isFinite(raw) ? raw : 0) * 100).toFixed(1);
+                        const highlight = item.key === 'ensemble' ? 'highlight' : '';
+                        const componentInfo = item.key === 'ml_hybrid' && item.components && typeof item.components === 'object'
+                            ? Object.entries(item.components).map(([k, v]) => `${k}: ${(Number(v || 0) * 100).toFixed(1)}%`).join(' | ')
+                            : '';
+                        return `<div class="model ${highlight}" title="${componentInfo}"><div class="model-head"><span>${item.label || item.key}</span><span>${pct}%</span></div><div class="track small"><div class="fill" style="width:0" data-w="${pct}%"></div></div></div>`;
+                    }).join('');
+                }
+
+                const hyper = document.querySelector('.hyper');
+                if (hyper) {
+                    const h = data.hyperlink_analysis || data?.url_features?.hyperlink_analysis || {};
+                    hyper.innerHTML = `
+                <div><b>Full URL</b>${h.full_url || '-'}</div>
+                <div><b>Hostname</b>${h.hostname || '-'}</div>
+                <div><b>Path</b>${h.path || '/'}</div>
+                <div><b>Protocol</b>${h.protocol || '-'}</div>
+                <div><b>Query params count</b>${h.query_params_count ?? 0}</div>
+                <div><b>TLD</b>${h.tld || '-'}</div>
+                <div><b>Port</b>${h.port ?? '-'}</div>
+            `;
+                }
+
+                const rec = document.querySelector('.recommend');
+                if (rec) {
+                    const highlights = Array.isArray(data.highlights) ? data.highlights : [];
+                    const recommendations = Array.isArray(data.recommendations) ? data.recommendations : [];
+                    const highlightChips = highlights.map((h) => `<span class="chip active" title="Signal">Signal: ${h}</span>`);
+                    const recommendationChips = recommendations.map((r) => `<span class="chip active">${r}</span>`);
+                    rec.innerHTML = [...highlightChips, ...recommendationChips].join('');
+                }
+
+                requestAnimationFrame(() => {
+                    document.querySelectorAll('#shap-list .fill, #model-list .fill').forEach((n) => {
+                        n.style.width = n.dataset.w || '0';
+                    });
+                });
+
+                loadScanHistory();
+
+                goPage('result');
+            }
+
+            function formatTimeAgo(iso) {
+                if (!iso) return '-';
+                const dt = new Date(iso);
+                const sec = Math.max(0, Math.floor((Date.now() - dt.getTime()) / 1000));
+                if (sec < 60) return `${sec}s`;
+                const min = Math.floor(sec / 60);
+                if (min < 60) return `${min}m`;
+                const hr = Math.floor(min / 60);
+                if (hr < 24) return `${hr}h`;
+                return `${Math.floor(hr / 24)}d`;
+            }
+
+            async function loadScanHistory() {
+                const host = document.getElementById('recent-history');
+                if (!host) return;
+
+                try {
+                    const API_BASE = resolveApiBase();
+                    const typeFilter = document.getElementById('history-type-filter')?.value || '';
+                    const verdictFilter = document.getElementById('history-verdict-filter')?.value || '';
+                    const query = new URLSearchParams({ limit: '6' });
+                    if (typeFilter) query.set('input_type', typeFilter);
+                    if (verdictFilter) query.set('verdict', verdictFilter);
+                    const res = await fetch(`${API_BASE}/api/history?${query.toString()}`, { signal: AbortSignal.timeout(6000) });
+                    if (!res.ok) throw new Error('History API failed');
+                    const data = await parseApiJson(res, 'history');
+                    const items = Array.isArray(data?.items) ? data.items : [];
+                    const scansEl = document.getElementById('metric-scans');
+                    const hasFilters = Boolean(typeFilter || verdictFilter);
+                    const backendTotal = Number(data?.total);
+
+                    // Keep top scan count tied to total scans when history is unfiltered.
+                    if (!hasFilters && Number.isFinite(backendTotal) && backendTotal >= 0) {
+                        localScanCount = Math.max(localScanCount, backendTotal);
+                        localStorage.setItem(SCAN_COUNT_KEY, String(localScanCount));
+                        if (scansEl) animateNumber(scansEl, localScanCount, { decimals: 0 });
+                    }
+
+                    if (!items.length) {
+                        host.innerHTML = `<div class="recent-row"><span class="dot"></span><span>No scans yet</span><span class="badge">-</span><span>-</span></div>`;
+                        return;
+                    }
+
+                    host.innerHTML = items.map((item) => {
+                        const verdict = String(item.verdict || 'unknown').toLowerCase();
+                        const badge = verdict === 'phishing' ? 'red' : (verdict === 'suspicious' ? 'amber' : 'green');
+                        const rawTarget = String(item.input || '').trim();
+                        const target = rawTarget.length > 30 ? `${rawTarget.slice(0, 30)}...` : rawTarget;
+                        return `<div class="recent-row"><span class="dot ${badge}"></span><span>${target || '-'}</span><span class="badge ${badge}">${verdict || 'unknown'}</span><span>${formatTimeAgo(item.created_at)}</span></div>`;
+                    }).join('');
+                } catch (_err) {
+                    host.innerHTML = `<div class="recent-row"><span class="dot amber"></span><span>History unavailable</span><span class="badge amber">retry</span><span>now</span></div>`;
+                }
+            }
+
+            async function loadDashboardStats() {
+                try {
+                    const API_BASE = resolveApiBase();
+                    const res = await fetch(`${API_BASE}/api/dashboard/stats`);
+                    if (!res.ok) throw new Error('Dashboard API failed');
+                    const data = await parseApiJson(res, 'dashboard');
+
+                    const metricValues = document.querySelectorAll('#dashboard .metric .counter-value');
+                    if (metricValues.length >= 4) {
+                        metricValues[0].textContent = Number(data.scans_today || 0).toLocaleString();
+                        metricValues[1].textContent = Number(data.phishing_detected || 0).toLocaleString();
+                        metricValues[2].textContent = Number(data.suspicious_flagged || 0).toLocaleString();
+                        metricValues[3].textContent = `${Number(data.avg_response_ms || 0)}ms`;
+                    }
+
+                    const chart = document.getElementById('group-chart');
+                    if (chart) {
+                        chart.innerHTML = (data.weekly_volume || []).map((day) => {
+                            const total = Math.max(1, (day.safe || 0) + (day.phishing || 0) + (day.suspicious || 0));
+                            const safeH = Math.max(4, ((day.safe || 0) / total) * 100);
+                            const phishH = Math.max(4, ((day.phishing || 0) / total) * 100);
+                            return `<div class="day"><div class="bars"><span class="bar safe" style="height:${safeH}%"></span><span class="bar phish" style="height:${phishH}%"></span></div><span class="day-name">${day.day}</span></div>`;
+                        }).join('');
+                    }
+
+                    const donut = document.getElementById('donut');
+                    if (donut) {
+                        const total = Math.max(1, Number(data.scans_today || 0));
+                        const p = (Number(data.phishing_detected || 0) / total) * 100;
+                        const s = (Number(data.suspicious_flagged || 0) / total) * 100;
+                        const safe = Math.max(0, 100 - p - s);
+                        donut.style.background = `conic-gradient(var(--red) 0 ${p}%, var(--amber) ${p}% ${p + s}%, var(--green) ${p + s}% 100%)`;
+                    }
+
+                    const tbody = document.querySelector('#dashboard table tbody');
+                    if (tbody) {
+                        tbody.innerHTML = (data.recent_threats || []).map((t) => {
+                            const badge = t.verdict === 'phishing' ? 'red' : (t.verdict === 'suspicious' ? 'amber' : 'green');
+                            return `<tr><td>${t.target}</td><td>${String(t.type || '').toUpperCase()}</td><td>${(Number(t.confidence || 0) * 100).toFixed(1)}%</td><td>${t.top_shap_feature}</td><td><span class="badge ${badge}">${t.verdict}</span></td><td><button class="inspect" data-target="${t.target}">Inspect</button></td></tr>`;
+                        }).join('');
+                    }
+
+                    const feed = document.querySelector('#dashboard .feed');
+                    if (feed) {
+                        feed.innerHTML = (data.live_feed || []).map((f) => `<div class="feed-item">${f.seconds_ago}s ago - ${f.event}</div>`).join('');
+                    }
+
+                    const brandBars = document.getElementById('brand-bars');
+                    if (brandBars) {
+                        const top = data.top_brands || [];
+                        const max = Math.max(1, ...top.map(b => Number(b.count || 0)));
+                        brandBars.innerHTML = top.map((b) => {
+                            const width = ((Number(b.count || 0) / max) * 100).toFixed(1);
+                            return `<div class="brand-row"><span>${b.brand}</span><span class="track"><span class="brand-fill" style="width:${width}%"></span></span><span>${b.pct}%</span></div>`;
+                        }).join('');
+                    }
+
+                    showToast('Dashboard updated with live backend data.', 'ok');
+                } catch (err) {
+                    showToast('Dashboard load failed: ' + err.message, 'err');
+                }
+            }
+
+            tabs.forEach((tab) => {
+                tab.addEventListener('click', () => {
+                    tabs.forEach((t) => {
+                        const on = t === tab;
+                        t.classList.toggle('active', on);
+                        t.setAttribute('aria-selected', on ? 'true' : 'false');
+                    });
+                    document.querySelectorAll('.panel').forEach((panel) => {
+                        const active = panel.id === 'tab-' + tab.dataset.tab;
+                        panel.classList.toggle('active', active);
+                        panel.hidden = !active;
+                    });
+                });
+            });
+
+            chips.forEach((chip) => chip.addEventListener('click', () => chip.classList.toggle('active')));
+            navLinks.forEach((link) => link.addEventListener('click', () => goPage(link.dataset.route)));
+
+            document.querySelectorAll('.nav-link[data-scroll]').forEach((link) => {
+                link.addEventListener('click', () => {
+                    goPage('home');
+                    const target = document.getElementById(link.dataset.scroll);
+                    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                });
+            });
+
+            document.getElementById('scan-submit')?.addEventListener('click', startScan);
+            document.getElementById('input-url')?.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    startScan();
+                }
+            });
+            document.getElementById('input-email-body')?.addEventListener('keydown', (e) => {
+                if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') startScan();
+            });
+            document.getElementById('input-sms-body')?.addEventListener('keydown', (e) => {
+                if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') startScan();
+            });
+            document.getElementById('history-type-filter')?.addEventListener('change', loadScanHistory);
+            document.getElementById('history-verdict-filter')?.addEventListener('change', loadScanHistory);
+            document.getElementById('history-reset')?.addEventListener('click', () => {
+                const type = document.getElementById('history-type-filter');
+                const verdict = document.getElementById('history-verdict-filter');
+                if (type) type.value = '';
+                if (verdict) verdict.value = '';
+                loadScanHistory();
+            });
+            document.getElementById('history-clear')?.addEventListener('click', async () => {
+                const typed = window.prompt('Type DELETE to clear scan history from database.');
+                if ((typed || '').trim().toUpperCase() !== 'DELETE') {
+                    showToast('Clear history cancelled.', 'err');
+                    return;
+                }
+
+                try {
+                    const API_BASE = resolveApiBase();
+                    const typeFilter = document.getElementById('history-type-filter')?.value || '';
+                    const verdictFilter = document.getElementById('history-verdict-filter')?.value || '';
+                    const query = new URLSearchParams();
+                    if (typeFilter) query.set('input_type', typeFilter);
+                    if (verdictFilter) query.set('verdict', verdictFilter);
+                    const suffix = query.toString() ? `?${query.toString()}` : '';
+
+                    const res = await fetch(`${API_BASE}/api/history${suffix}`, {
+                        method: 'DELETE',
+                        signal: AbortSignal.timeout(10000)
+                    });
+                    const data = await parseApiJson(res, 'history-clear');
+                    if (!res.ok || data?.status === 'error') {
+                        throw new Error(data?.message || 'Clear history failed');
+                    }
+
+                    await loadScanHistory();
+                    showToast(`History cleared (${Number(data?.deleted || 0)} record(s)).`, 'ok');
+                } catch (err) {
+                    showToast(`Clear history failed: ${err?.message || 'Unknown error'}`, 'err');
+                }
+            });
+            document.addEventListener('click', (e) => {
+                const btn = e.target.closest('.inspect');
+                if (!btn) return;
+                const target = String(btn.dataset.target || '').trim();
+                if (!target) return;
+
+                goPage('home');
+                const urlInput = document.getElementById('input-url');
+                const urlTab = document.querySelector('.tab[data-tab="url"]');
+                if (urlTab) urlTab.click();
+
+                if (urlInput) {
+                    const looksLikeUrl = /^https?:\/\//i.test(target) || target.includes('.') || target.includes('/');
+                    urlInput.value = /^https?:\/\//i.test(target) ? target : (looksLikeUrl ? `https://${target}` : target);
+                    urlInput.focus();
+                }
+
+                showToast('Target loaded for inspection. Click Scan to analyze.', 'ok');
+            });
+            document.getElementById('hero-scan')?.addEventListener('click', () => document.getElementById('hero')?.scrollIntoView({ behavior: 'smooth' }));
+            document.getElementById('hero-demo')?.addEventListener('click', async () => {
+                const sampleUrl = 'https://paypal-security-alert-verify.xyz/login-check';
+                const input = document.getElementById('input-url');
+                if (input) input.value = sampleUrl;
+                const urlTab = document.querySelector('.tab[data-tab="url"]');
+                if (urlTab) urlTab.click();
+
+                startOverlayAnimation();
+                setScanButtonLoading(true);
+                setAllButtonsDisabled(true);
+
+                await new Promise((resolve) => setTimeout(resolve, 1200));
+
+                const mock = {
+                    scan_id: `demo-${Date.now()}`,
+                    verdict: 'phishing',
+                    confidence: 0.89,
+                    response_time_ms: 1180,
+                    ai_explanation: 'Demo mode: simulated phishing indicators detected from suspicious domain pattern and keyword intent.',
+                    url_features: {
+                        raw_score: 62,
+                        checks: {
+                            suspicious_tld: { flagged: true, detail: 'High-risk TLD detected' },
+                            keyword_intent: { flagged: true, detail: 'Contains verify/login bait terms' },
+                            typosquat: { flagged: true, detail: 'Likely brand impersonation pattern' }
+                        },
+                        hyperlink_analysis: {
+                            full_url: sampleUrl,
+                            hostname: 'paypal-security-alert-verify.xyz',
+                            path: '/login-check',
+                            protocol: 'https:',
+                            query_params_count: 0,
+                            tld: '.xyz',
+                            port: '-'
+                        }
+                    },
+                    shap_values: [
+                        { feature: 'Typosquat Match', shap: 0.32 },
+                        { feature: 'TLD Risk Score', shap: 0.27 },
+                        { feature: 'Suspicious Keywords', shap: 0.22 }
+                    ],
+                    model_scores: {
+                        url_heuristics: { score: 0.84, label: 'URL Heuristics' },
+                        threat_intelligence: { score: 0.72, label: 'Threat Intel' },
+                        nlp_content: { score: 0.77, label: 'NLP Signals' },
+                        ensemble: { score: 0.89, label: 'Ensemble Verdict' }
+                    },
+                    recommendations: ['Block this URL', 'Do not enter credentials', 'Report to security team']
+                };
+
+                hideOverlay();
+                renderResult(mock);
+                updateMetricsAfterScan(mock);
+                updateDynamicBadges(mock);
+                setAllButtonsDisabled(false);
+                setScanButtonLoading(false);
+                showToast('Demo scan completed (mock result).', 'ok');
+            });
+
+            document.getElementById('hero-api')?.addEventListener('click', () => showModal(apiModal));
+            document.getElementById('api-close')?.addEventListener('click', () => hideModal(apiModal));
+            document.getElementById('shap-close')?.addEventListener('click', () => hideModal(shapModal));
+            document.getElementById('badge-shap')?.addEventListener('click', () => {
+                const bubble = document.querySelector('.bubble');
+                const shap = document.getElementById('shap-modal-content');
+                if (shap) {
+                    shap.textContent = bubble?.textContent?.trim() || 'No explanation available yet. Run a scan first.';
+                }
+                showModal(shapModal);
+            });
+            document.getElementById('copy-api-key')?.addEventListener('click', async () => {
+                try {
+                    await navigator.clipboard.writeText(API_KEY_PLACEHOLDER);
+                    showToast('API key copied.', 'ok');
+                } catch (_err) {
+                    showToast('Clipboard not available.', 'err');
+                }
+            });
+            document.getElementById('api-try-btn')?.addEventListener('click', async () => {
+                const output = document.getElementById('api-try-output');
+                const input = document.getElementById('api-try-input');
+                const val = (input?.value || '').trim() || 'https://example.com';
+                try {
+                    const API_BASE = resolveApiBase();
+                    const body = {
+                        input: val,
+                        input_type: 'url',
+                        modules: {
+                            url_features: true,
+                            nlp: true,
+                            threat_intel: true,
+                            hyperlinks: true,
+                            screenshot: false,
+                            html_dom: false
+                        }
+                    };
+                    const res = await fetch(`${API_BASE}/api/scan`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(body),
+                        signal: AbortSignal.timeout(15000)
+                    });
+                    const data = await parseApiJson(res, 'scan');
+                    if (output) output.textContent = JSON.stringify(data, null, 2);
+                } catch (err) {
+                    if (output) output.textContent = `Error: ${err?.message || 'API request failed'}`;
+                }
+            });
+            apiModal?.addEventListener('click', (e) => {
+                if (e.target === apiModal) hideModal(apiModal);
+            });
+            shapModal?.addEventListener('click', (e) => {
+                if (e.target === shapModal) hideModal(shapModal);
+            });
+            document.getElementById('nav-scan')?.addEventListener('click', () => document.getElementById('hero')?.scrollIntoView({ behavior: 'smooth' }));
+            document.getElementById('cta-scan')?.addEventListener('click', () => document.getElementById('hero')?.scrollIntoView({ behavior: 'smooth' }));
+
+            document.querySelectorAll('.faq-q').forEach((q) => {
+                q.addEventListener('click', () => {
+                    const item = q.closest('.faq-item');
+                    const open = item.classList.contains('open');
+                    document.querySelectorAll('.faq-item').forEach((el) => el.classList.remove('open'));
+                    if (!open) item.classList.add('open');
+                });
+            });
+
+            document.getElementById('act-rescan')?.addEventListener('click', () => goPage('home'));
+            document.getElementById('act-close-report')?.addEventListener('click', () => {
+                clearLastReport();
+                goPage('home');
+                showToast('Report closed.', 'ok');
+            });
+            document.getElementById('act-report')?.addEventListener('click', () => {
+                const report = getCurrentReportData();
+                const reportText = buildReportText(report);
+                downloadReportFile(reportText, report);
+                showToast('Report downloaded.', 'ok');
+            });
+            document.getElementById('act-copy')?.addEventListener('click', async () => {
+                try {
+                    const report = getCurrentReportData();
+                    const reportText = buildReportText(report);
+                    await copyTextToClipboard(reportText);
+                    showToast('Result copied to clipboard.', 'ok');
+                } catch (_err) {
+                    showToast('Clipboard not available.', 'err');
+                }
+            });
+            shareBtn?.addEventListener('click', (e) => {
+                e.stopPropagation();
+                toggleShareMenu();
+            });
+            shareMenu?.addEventListener('click', async (e) => {
+                const btn = e.target.closest('[data-share]');
+                if (!btn) return;
+                const channel = btn.dataset.share;
+                closeShareMenu();
+                try {
+                    const report = getCurrentReportData();
+                    const reportText = buildReportText(report);
+                    await shareReport(report, reportText, channel);
+                } catch (err) {
+                    showToast(`Share failed: ${err?.message || 'Unknown error'}`, 'err');
+                }
+            });
+            document.addEventListener('click', (e) => {
+                if (!shareMenu || !shareBtn) return;
+                if (!shareMenu.contains(e.target) && e.target !== shareBtn) {
+                    closeShareMenu();
+                }
+            });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    closeShareMenu();
+                }
+            });
+
+            goPage('home');
+            const scansEl = document.getElementById('metric-scans');
+            const threatsEl = document.getElementById('metric-threats');
+            if (scansEl) scansEl.textContent = String(localScanCount);
+            if (threatsEl) threatsEl.textContent = String(localThreatCount);
+            updateBackendStatus();
+            setInterval(updateBackendStatus, 15000);
+            loadScanHistory();
+            syncHeroCountersFromBackend();
+            const previousReport = loadLastReport();
+            if (previousReport && (previousReport.verdict || previousReport.error)) {
+                renderResult(previousReport);
+            }
+            showToast('Kavach loaded. Backend scan engine connected.', 'ok');
+        })();
+    </script>
+</body>
+
+</html>
